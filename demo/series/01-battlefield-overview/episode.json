@@ -3,14 +3,24 @@
   "slug": "01-battlefield-overview",
   "title": "Episode 1 — Battlefield Overview & Camera",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T14:36:04.567Z",
+  "generatedAt": "2026-12-08T15:17:29.928Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 65.2,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 1: Battlefield overview, camera orbit, isometric mode, and speed controls",
@@ -41,7 +51,7 @@
           "alt": "Simulation paused at 4× speed setting while planning placements."
         }
       ],
-      "durationMs": 36093
+      "durationMs": 64868
     }
   ]
 }

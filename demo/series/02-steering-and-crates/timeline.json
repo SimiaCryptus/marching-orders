@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-steering-and-crates",
+  "title": "Episode 2 — Equipment Crates & Directional Signs",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T15:18:39.896Z",
+  "clockOriginEpochMs": 1796743050037,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 63280,
+    "rawVideoDurationMs": 62760
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2517,
+      "durationMs": 2515,
+      "label": "Crates & Directional Signs"
+    },
+    "gameplay": {
+      "startMs": 2517,
+      "endMs": 58891,
+      "durationMs": 56374,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 58891,
+      "endMs": 62851,
+      "durationMs": 3960,
+      "label": "Explore Marching Orders · Voxel Siege"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Equipping crates and steering the column with signs",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 62853,
+        "durationMs": 62919
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Crates & Directional Signs",
+      "startMs": 2,
+      "endMs": 2517,
+      "box": {
+        "x": 165.1,
+        "y": 305.5,
+        "width": 1109.7,
+        "height": 410.9,
+        "normX": 0.1147,
+        "normY": 0.3055,
+        "normWidth": 0.7706,
+        "normHeight": 0.4109
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Crates & Directional Signs",
+        "subtitle": "Arm your column with pickaxes and rifles, then program their route with rotatable signs.",
+        "commands": [
+          "Crates ▾",
+          "Pickaxe",
+          "Signs ▾",
+          "Rotate [Q]"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2515
+    },
+    {
+      "kind": "click",
+      "label": "Pause [Space]",
+      "startMs": 6351,
+      "endMs": 7302,
+      "point": {
+        "x": 932,
+        "y": 39.5,
+        "normX": 0.6472,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 875.4,
+        "y": 23,
+        "width": 113.2,
+        "height": 33,
+        "normX": 0.6079,
+        "normY": 0.023,
+        "normWidth": 0.0786,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Pause [Space]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3909
+      },
+      "id": 2,
+      "durationMs": 951
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 7302,
+      "endMs": 15862,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 1,
+        "text": "In Marching Orders you never control a single soldier directly. Instead, you shape the battlefield with equipment crates and directional signs.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 16361,
+      "endMs": 27161,
+      "durationMs": 10800,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the crates popout to see every available kit: rifles, pickaxes, ladders, bridges, medics, grenades, armor, parachutes, and builders.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "▾",
+      "startMs": 18764,
+      "endMs": 19899,
+      "point": {
+        "x": 699.1,
+        "y": 938.5,
+        "normX": 0.4855,
+        "normY": 0.9385
+      },
+      "box": {
+        "x": 686.6,
+        "y": 900,
+        "width": 25,
+        "height": 77,
+        "normX": 0.4768,
+        "normY": 0.9,
+        "normWidth": 0.0174,
+        "normHeight": 0.077
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn slot-more",
+        "text": "▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16361
+      },
+      "id": 5,
+      "durationMs": 1135
+    },
+    {
+      "kind": "screenshot",
+      "label": "crates-popout",
+      "startMs": 27792,
+      "endMs": 28429,
+      "data": {
+        "slug": "crates-popout",
+        "narrative": "Equipment crate popout listing all tactical kits and remaining budgets.",
+        "imageRelPath": "screenshots/01-crates-popout.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 637
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 28429,
+      "endMs": 36269,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Select a Pickaxe crate and drop it ahead of the column. The first trooper to cross it grabs the tool and starts tunneling through the dirt wall.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "Pickaxe Crate ×1 [2]",
+      "startMs": 30823,
+      "endMs": 31903,
+      "point": {
+        "x": 716.9,
+        "y": 168,
+        "normX": 0.4979,
+        "normY": 0.168
+      },
+      "box": {
+        "x": 606.9,
+        "y": 121,
+        "width": 220,
+        "height": 94,
+        "normX": 0.4215,
+        "normY": 0.121,
+        "normWidth": 0.1528,
+        "normHeight": 0.094
+      },
+      "target": {
+        "tag": "button",
+        "className": "tool",
+        "text": "Pickaxe Crate ×1 [2]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28429
+      },
+      "id": 8,
+      "durationMs": 1080
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 33027,
+      "endMs": 33840,
+      "point": {
+        "x": 316.8,
+        "y": 670,
+        "normX": 0.22,
+        "normY": 0.67
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32205
+      },
+      "id": 9,
+      "durationMs": 813
+    },
+    {
+      "kind": "screenshot",
+      "label": "pickaxe-placed",
+      "startMs": 36887,
+      "endMs": 37552,
+      "data": {
+        "slug": "pickaxe-placed",
+        "narrative": "Pickaxe crate selected and dropped in the path of the advancing column.",
+        "imageRelPath": "screenshots/02-pickaxe-placed.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 665
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 37552,
+      "endMs": 47472,
+      "durationMs": 9920,
+      "data": {
+        "cueIndex": 4,
+        "text": "Next, open the signs popout and choose an Arrow sign. Press Q to rotate its facing, then plant it on the ground to redirect every troop that steps on it.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "▾",
+      "startMs": 39965,
+      "endMs": 40979,
+      "point": {
+        "x": 827.6,
+        "y": 938.5,
+        "normX": 0.5747,
+        "normY": 0.9385
+      },
+      "box": {
+        "x": 815,
+        "y": 900,
+        "width": 25,
+        "height": 77,
+        "normX": 0.566,
+        "normY": 0.9,
+        "normWidth": 0.0174,
+        "normHeight": 0.077
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn slot-more",
+        "text": "▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37552
+      },
+      "id": 12,
+      "durationMs": 1014
+    },
+    {
+      "kind": "click",
+      "label": "Arrow Sign ×2 [-]",
+      "startMs": 43522,
+      "endMs": 44559,
+      "point": {
+        "x": 832.6,
+        "y": 648,
+        "normX": 0.5782,
+        "normY": 0.648
+      },
+      "box": {
+        "x": 722.6,
+        "y": 601,
+        "width": 220,
+        "height": 94,
+        "normX": 0.5018,
+        "normY": 0.601,
+        "normWidth": 0.1528,
+        "normHeight": 0.094
+      },
+      "target": {
+        "tag": "button",
+        "className": "tool",
+        "text": "Arrow Sign ×2 [-]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41093
+      },
+      "id": 13,
+      "durationMs": 1037
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 46293,
+      "endMs": 47070,
+      "point": {
+        "x": 604.8,
+        "y": 540,
+        "normX": 0.42,
+        "normY": 0.54
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45426
+      },
+      "id": 14,
+      "durationMs": 777
+    },
+    {
+      "kind": "screenshot",
+      "label": "arrow-sign-planted",
+      "startMs": 48092,
+      "endMs": 48772,
+      "data": {
+        "slug": "arrow-sign-planted",
+        "narrative": "Rotatable Arrow sign planted on the terrain to steer approaching troops.",
+        "imageRelPath": "screenshots/03-arrow-sign-planted.png",
+        "index": 3
+      },
+      "id": 15,
+      "durationMs": 680
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 48772,
+      "endMs": 55732,
+      "durationMs": 6960,
+      "data": {
+        "cueIndex": 5,
+        "text": "Unpause at double speed and watch the column pick up gear, breach the barrier, and flow along your newly programmed route.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "Speed 1× [F]",
+      "startMs": 51374,
+      "endMs": 52265,
+      "point": {
+        "x": 1046,
+        "y": 39.5,
+        "normX": 0.7264,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 994.6,
+        "y": 23,
+        "width": 102.8,
+        "height": 33,
+        "normX": 0.6907,
+        "normY": 0.023,
+        "normWidth": 0.0714,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Speed 1× [F]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48922
+      },
+      "id": 17,
+      "durationMs": 891
+    },
+    {
+      "kind": "click",
+      "label": "Resume [Space]",
+      "startMs": 54730,
+      "endMs": 55722,
+      "point": {
+        "x": 925.3,
+        "y": 39.5,
+        "normX": 0.6426,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 862,
+        "y": 23,
+        "width": 126.6,
+        "height": 33,
+        "normX": 0.5986,
+        "normY": 0.023,
+        "normWidth": 0.0879,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn active",
+        "text": "Resume [Space]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52265
+      },
+      "id": 18,
+      "durationMs": 992
+    },
+    {
+      "kind": "screenshot",
+      "label": "column-in-motion",
+      "startMs": 58097,
+      "endMs": 58776,
+      "data": {
+        "slug": "column-in-motion",
+        "narrative": "Troops advancing at 2× speed to pick up the crate and follow the planted sign.",
+        "imageRelPath": "screenshots/04-column-in-motion.png",
+        "index": 4
+      },
+      "id": 19,
+      "durationMs": 679
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Marching Orders · Voxel Siege",
+      "startMs": 58891,
+      "endMs": 62851,
+      "box": {
+        "x": 168.4,
+        "y": 230.6,
+        "width": 1103.2,
+        "height": 574.7,
+        "normX": 0.1169,
+        "normY": 0.2306,
+        "normWidth": 0.7661,
+        "normHeight": 0.5747
+      },
+      "data": {
+        "heading": "Explore Marching Orders · Voxel Siege",
+        "repoUrl": "https://games.cognotik.com/games/marching-orders/index.html",
+        "installCmd": "npx serve games/marching-orders",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 20,
+      "durationMs": 3960
+    }
+  ]
+}

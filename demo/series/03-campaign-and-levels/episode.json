@@ -3,14 +3,24 @@
   "slug": "03-campaign-and-levels",
   "title": "Episode 3 — Campaign Progression & Custom Levels",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T14:37:01.189Z",
+  "generatedAt": "2026-12-08T15:19:44.233Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 58,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels",
@@ -41,7 +51,7 @@
           "alt": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json."
         }
       ],
-      "durationMs": 28195
+      "durationMs": 57572
     }
   ]
 }

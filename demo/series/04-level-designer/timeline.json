@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-level-designer",
+  "title": "Episode 4 — Level Designer, Generators & Sharing",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T15:20:46.844Z",
+  "clockOriginEpochMs": 1796743184338,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 57000,
+    "rawVideoDurationMs": 56480
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2491,
+      "durationMs": 2489,
+      "label": "Level Designer & Generators"
+    },
+    "gameplay": {
+      "startMs": 2491,
+      "endMs": 52617,
+      "durationMs": 50126,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 52617,
+      "endMs": 56552,
+      "durationMs": 3935,
+      "label": "Explore Marching Orders · Voxel Siege"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Level Designer tools, rules, procedural generators, and instant play",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 56554,
+        "durationMs": 56620
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Level Designer & Generators",
+      "startMs": 2,
+      "endMs": 2491,
+      "box": {
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Level Designer & Generators",
+        "subtitle": "Build custom voxel fortresses, run Siege, Maze, and Arena generators, and share play links.",
+        "commands": [
+          "?edit",
+          "Rules & budgets",
+          "Generate",
+          "▶ Play [P]"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2489
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3876,
+      "endMs": 13156,
+      "durationMs": 9280,
+      "data": {
+        "cueIndex": 1,
+        "text": "Marching Orders includes a full floating Level Designer where you can sculpt voxel terrain, paint Player or Enemy pods and guards, and tune every game rule.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "designer-tools",
+      "startMs": 13787,
+      "endMs": 14464,
+      "data": {
+        "slug": "designer-tools",
+        "narrative": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
+        "imageRelPath": "screenshots/01-designer-tools.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 677
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14464,
+      "endMs": 22464,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 2,
+        "text": "The Rules and budgets tab exposes every simulation parameter, from lethal fall height and hit points to rifle range and crate budgets.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Rules & budgets",
+      "startMs": 16904,
+      "endMs": 18085,
+      "point": {
+        "x": 1217.3,
+        "y": 113,
+        "normX": 0.8453,
+        "normY": 0.113
+      },
+      "box": {
+        "x": 1152.6,
+        "y": 98,
+        "width": 129.3,
+        "height": 30,
+        "normX": 0.8004,
+        "normY": 0.098,
+        "normWidth": 0.0898,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-tab",
+        "text": "Rules & budgets"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14464
+      },
+      "id": 5,
+      "durationMs": 1181
+    },
+    {
+      "kind": "screenshot",
+      "label": "rules-and-budgets",
+      "startMs": 23101,
+      "endMs": 23782,
+      "data": {
+        "slug": "rules-and-budgets",
+        "narrative": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
+        "imageRelPath": "screenshots/02-rules-and-budgets.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 681
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23782,
+      "endMs": 33222,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 3,
+        "text": "Under Generate, switch between pluggable map generators. Picking Maze and clicking Generate builds a complete labyrinth with traps and enemy patrols.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "Generate",
+      "startMs": 26152,
+      "endMs": 27211,
+      "point": {
+        "x": 1325.4,
+        "y": 113,
+        "normX": 0.9204,
+        "normY": 0.113
+      },
+      "box": {
+        "x": 1283.9,
+        "y": 98,
+        "width": 83,
+        "height": 30,
+        "normX": 0.8916,
+        "normY": 0.098,
+        "normWidth": 0.0576,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-tab",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23783
+      },
+      "id": 8,
+      "durationMs": 1059
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 27211,
+      "endMs": 30285,
+      "point": {
+        "x": 1356,
+        "y": 216,
+        "normX": 0.9417,
+        "normY": 0.216
+      },
+      "box": {
+        "x": 1301,
+        "y": 202,
+        "width": 110,
+        "height": 28,
+        "normX": 0.9035,
+        "normY": 0.202,
+        "normWidth": 0.0764,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "text": "Siege — obstacle corridor and keep Arena — open yard Maze — labyrinth with traps"
+      },
+      "data": {
+        "value": "maze"
+      },
+      "id": 9,
+      "durationMs": 3074
+    },
+    {
+      "kind": "click",
+      "label": "Generate",
+      "startMs": 32712,
+      "endMs": 33953,
+      "point": {
+        "x": 1097.3,
+        "y": 616.5,
+        "normX": 0.762,
+        "normY": 0.6165
+      },
+      "box": {
+        "x": 1037,
+        "y": 600,
+        "width": 120.7,
+        "height": 33,
+        "normX": 0.7201,
+        "normY": 0.6,
+        "normWidth": 0.0838,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30286
+      },
+      "id": 10,
+      "durationMs": 1241
+    },
+    {
+      "kind": "screenshot",
+      "label": "generated-maze",
+      "startMs": 34067,
+      "endMs": 34676,
+      "data": {
+        "slug": "generated-maze",
+        "narrative": "Procedural Maze level generated live inside the 3D designer viewport.",
+        "imageRelPath": "screenshots/03-generated-maze.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 609
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34676,
+      "endMs": 42116,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 4,
+        "text": "Switch to Arena for an open pitched battle between opposing columns, or load any of the twelve campaign levels to customize.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 34676,
+      "endMs": 37546,
+      "point": {
+        "x": 1356,
+        "y": 276,
+        "normX": 0.9417,
+        "normY": 0.276
+      },
+      "box": {
+        "x": 1301,
+        "y": 262,
+        "width": 110,
+        "height": 28,
+        "normX": 0.9035,
+        "normY": 0.262,
+        "normWidth": 0.0764,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "text": "Siege — obstacle corridor and keep Arena — open yard Maze — labyrinth with traps"
+      },
+      "data": {
+        "value": "arena"
+      },
+      "id": 13,
+      "durationMs": 2870
+    },
+    {
+      "kind": "click",
+      "label": "Generate",
+      "startMs": 39764,
+      "endMs": 40939,
+      "point": {
+        "x": 1097.3,
+        "y": 533.9,
+        "normX": 0.762,
+        "normY": 0.5339
+      },
+      "box": {
+        "x": 1037,
+        "y": 517.4,
+        "width": 120.7,
+        "height": 33,
+        "normX": 0.7201,
+        "normY": 0.5174,
+        "normWidth": 0.0838,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37546
+      },
+      "id": 14,
+      "durationMs": 1175
+    },
+    {
+      "kind": "screenshot",
+      "label": "generated-arena",
+      "startMs": 42706,
+      "endMs": 43225,
+      "data": {
+        "slug": "generated-arena",
+        "narrative": "Procedural Arena map generated for open opposing-column skirmishes.",
+        "imageRelPath": "screenshots/04-generated-arena.png",
+        "index": 4
+      },
+      "id": 15,
+      "durationMs": 519
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 43225,
+      "endMs": 51385,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 5,
+        "text": "The Share tab exports JSON or copies a self-contained play link, and pressing Play launches your custom siege immediately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "Share",
+      "startMs": 45213,
+      "endMs": 46131,
+      "point": {
+        "x": 1066.8,
+        "y": 204,
+        "normX": 0.7408,
+        "normY": 0.204
+      },
+      "box": {
+        "x": 1037,
+        "y": 189,
+        "width": 59.6,
+        "height": 30,
+        "normX": 0.7201,
+        "normY": 0.189,
+        "normWidth": 0.0414,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-tab",
+        "text": "Share"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43225
+      },
+      "id": 17,
+      "durationMs": 918
+    },
+    {
+      "kind": "screenshot",
+      "label": "share-tab",
+      "startMs": 46221,
+      "endMs": 46759,
+      "data": {
+        "slug": "share-tab",
+        "narrative": "Share tab offering JSON download, clipboard copy, and self-contained play URLs.",
+        "imageRelPath": "screenshots/05-share-tab.png",
+        "index": 5
+      },
+      "id": 18,
+      "durationMs": 538
+    },
+    {
+      "kind": "click",
+      "label": "▶ Play [P]",
+      "startMs": 48754,
+      "endMs": 49850,
+      "point": {
+        "x": 1189.5,
+        "y": 51,
+        "normX": 0.8261,
+        "normY": 0.051
+      },
+      "box": {
+        "x": 1147.6,
+        "y": 25,
+        "width": 83.8,
+        "height": 52,
+        "normX": 0.797,
+        "normY": 0.025,
+        "normWidth": 0.0582,
+        "normHeight": 0.052
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "▶ Play [P]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46759
+      },
+      "id": 19,
+      "durationMs": 1096
+    },
+    {
+      "kind": "screenshot",
+      "label": "playing-generated-arena",
+      "startMs": 51977,
+      "endMs": 52526,
+      "data": {
+        "slug": "playing-generated-arena",
+        "narrative": "Generated Arena level launched directly into live play from the designer.",
+        "imageRelPath": "screenshots/06-playing-generated-arena.png",
+        "index": 6
+      },
+      "id": 20,
+      "durationMs": 549
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Marching Orders · Voxel Siege",
+      "startMs": 52617,
+      "endMs": 56552,
+      "box": {
+        "x": 168.4,
+        "y": 230.6,
+        "width": 1103.2,
+        "height": 574.7,
+        "normX": 0.1169,
+        "normY": 0.2306,
+        "normWidth": 0.7661,
+        "normHeight": 0.5747
+      },
+      "data": {
+        "heading": "Explore Marching Orders · Voxel Siege",
+        "repoUrl": "https://games.cognotik.com/games/marching-orders/index.html",
+        "installCmd": "npx serve games/marching-orders",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 21,
+      "durationMs": 3935
+    }
+  ]
+}

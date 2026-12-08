@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-battlefield-overview",
+  "title": "Episode 1 — Battlefield Overview & Camera",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T15:17:29.926Z",
+  "clockOriginEpochMs": 1796742977322,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 65200,
+    "rawVideoDurationMs": 64680
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 10,
+      "endMs": 2554,
+      "durationMs": 2544,
+      "label": "Battlefield Overview"
+    },
+    "gameplay": {
+      "startMs": 2554,
+      "endMs": 60784,
+      "durationMs": 58230,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 60784,
+      "endMs": 64751,
+      "durationMs": 3967,
+      "label": "Explore Marching Orders · Voxel Siege"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Battlefield overview, camera orbit, isometric mode, and speed controls",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 64753,
+        "durationMs": 64868
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Battlefield Overview",
+      "startMs": 10,
+      "endMs": 2554,
+      "box": {
+        "x": 164.3,
+        "y": 303.4,
+        "width": 1111.5,
+        "height": 411.6,
+        "normX": 0.1141,
+        "normY": 0.3034,
+        "normWidth": 0.7718,
+        "normHeight": 0.4116
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Battlefield Overview",
+        "subtitle": "Explore the 3D voxel diorama, camera controls, isometric view, and simulation pacing.",
+        "commands": [
+          "Orbit & Zoom",
+          "Isometric [I]",
+          "Speed [F]",
+          "Pause [Space]"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2544
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4178,
+      "endMs": 13538,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Marching Orders, a Lemmings-inspired 3D voxel siege game where you steer an entire column of alien soldiers into a fortified tower.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "perspective-overview",
+      "startMs": 14152,
+      "endMs": 14840,
+      "data": {
+        "slug": "perspective-overview",
+        "narrative": "Tutorial Outpost loaded in perspective 3D view with the marching column leaving the drop pod.",
+        "imageRelPath": "screenshots/01-perspective-overview.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 688
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14841,
+      "endMs": 23721,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 2,
+        "text": "Drag anywhere on the battlefield to orbit the diorama, inspect the dirt wall, enemy patrol, and the garrisoned stone keep holding the golden vault.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "screenshot",
+      "label": "orbited-angle",
+      "startMs": 31491,
+      "endMs": 32189,
+      "data": {
+        "slug": "orbited-angle",
+        "narrative": "Orbited camera angle highlighting the dirt wall, yard, and stone keep.",
+        "imageRelPath": "screenshots/02-orbited-angle.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 698
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 32189,
+      "endMs": 38829,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 3,
+        "text": "Toggle Isometric view for a crisp tactical board perspective that makes sightlines and chokepoints easy to read.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "Isometric [I]",
+      "startMs": 34611,
+      "endMs": 35771,
+      "point": {
+        "x": 1154.2,
+        "y": 39.5,
+        "normX": 0.8015,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 1103.4,
+        "y": 23,
+        "width": 101.7,
+        "height": 33,
+        "normX": 0.7662,
+        "normY": 0.023,
+        "normWidth": 0.0706,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Isometric [I]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32190
+      },
+      "id": 7,
+      "durationMs": 1160
+    },
+    {
+      "kind": "screenshot",
+      "label": "isometric-view",
+      "startMs": 39463,
+      "endMs": 40095,
+      "data": {
+        "slug": "isometric-view",
+        "narrative": "Isometric tactical view enabled for clean sightlines across the siege.",
+        "imageRelPath": "screenshots/03-isometric-view.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 632
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 40095,
+      "endMs": 47375,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 4,
+        "text": "Use the top-right controls to accelerate the march up to four times speed, or pause at any moment to plan your next move.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "Speed 1× [F]",
+      "startMs": 42404,
+      "endMs": 43501,
+      "point": {
+        "x": 1046,
+        "y": 39.5,
+        "normX": 0.7264,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 994.6,
+        "y": 23,
+        "width": 102.8,
+        "height": 33,
+        "normX": 0.6907,
+        "normY": 0.023,
+        "normWidth": 0.0714,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Speed 1× [F]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40096
+      },
+      "id": 10,
+      "durationMs": 1097
+    },
+    {
+      "kind": "click",
+      "label": "Speed 2× [F]",
+      "startMs": 45854,
+      "endMs": 46979,
+      "point": {
+        "x": 1046,
+        "y": 39.5,
+        "normX": 0.7264,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 994.6,
+        "y": 23,
+        "width": 102.8,
+        "height": 33,
+        "normX": 0.6907,
+        "normY": 0.023,
+        "normWidth": 0.0714,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Speed 2× [F]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43610
+      },
+      "id": 11,
+      "durationMs": 1125
+    },
+    {
+      "kind": "click",
+      "label": "Pause [Space]",
+      "startMs": 49370,
+      "endMs": 50490,
+      "point": {
+        "x": 932,
+        "y": 39.5,
+        "normX": 0.6472,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 875.4,
+        "y": 23,
+        "width": 113.2,
+        "height": 33,
+        "normX": 0.6079,
+        "normY": 0.023,
+        "normWidth": 0.0786,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Pause [Space]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47085
+      },
+      "id": 12,
+      "durationMs": 1120
+    },
+    {
+      "kind": "screenshot",
+      "label": "paused-tactical-plan",
+      "startMs": 50702,
+      "endMs": 51332,
+      "data": {
+        "slug": "paused-tactical-plan",
+        "narrative": "Simulation paused at 4× speed setting while planning placements.",
+        "imageRelPath": "screenshots/04-paused-tactical-plan.png",
+        "index": 4
+      },
+      "id": 13,
+      "durationMs": 630
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 51332,
+      "endMs": 59732,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 5,
+        "text": "Reset the camera with a single click and watch your reinforcements pour from the drop pod. Next, we will equip troops and steer the column.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "Isometric [I]",
+      "startMs": 53619,
+      "endMs": 54582,
+      "point": {
+        "x": 1154.2,
+        "y": 39.5,
+        "normX": 0.8015,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 1103.4,
+        "y": 23,
+        "width": 101.7,
+        "height": 33,
+        "normX": 0.7662,
+        "normY": 0.023,
+        "normWidth": 0.0706,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn active",
+        "text": "Isometric [I]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51332
+      },
+      "id": 15,
+      "durationMs": 963
+    },
+    {
+      "kind": "click",
+      "label": "Reset view [V]",
+      "startMs": 56361,
+      "endMs": 57276,
+      "point": {
+        "x": 1267.3,
+        "y": 39.5,
+        "normX": 0.8801,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 1211,
+        "y": 23,
+        "width": 112.5,
+        "height": 33,
+        "normX": 0.841,
+        "normY": 0.023,
+        "normWidth": 0.0781,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn",
+        "text": "Reset view [V]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54583
+      },
+      "id": 16,
+      "durationMs": 915
+    },
+    {
+      "kind": "click",
+      "label": "Resume [Space]",
+      "startMs": 59745,
+      "endMs": 60662,
+      "point": {
+        "x": 925.3,
+        "y": 39.5,
+        "normX": 0.6426,
+        "normY": 0.0395
+      },
+      "box": {
+        "x": 862,
+        "y": 23,
+        "width": 126.6,
+        "height": 33,
+        "normX": 0.5986,
+        "normY": 0.023,
+        "normWidth": 0.0879,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn active",
+        "text": "Resume [Space]"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 57276
+      },
+      "id": 17,
+      "durationMs": 917
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Marching Orders · Voxel Siege",
+      "startMs": 60784,
+      "endMs": 64751,
+      "box": {
+        "x": 168.4,
+        "y": 230.6,
+        "width": 1103.2,
+        "height": 574.7,
+        "normX": 0.1169,
+        "normY": 0.2306,
+        "normWidth": 0.7661,
+        "normHeight": 0.5747
+      },
+      "data": {
+        "heading": "Explore Marching Orders · Voxel Siege",
+        "repoUrl": "https://games.cognotik.com/games/marching-orders/index.html",
+        "installCmd": "npx serve games/marching-orders",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 946.5,
+          "y": 372.2,
+          "width": 255.2,
+          "height": 281.9,
+          "normX": 0.6573,
+          "normY": 0.3722,
+          "normWidth": 0.1772,
+          "normHeight": 0.2819
+        }
+      },
+      "id": 18,
+      "durationMs": 3967
+    }
+  ]
+}

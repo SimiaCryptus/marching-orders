@@ -3,14 +3,24 @@
   "slug": "02-steering-and-crates",
   "title": "Episode 2 — Equipment Crates & Directional Signs",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T14:36:32.865Z",
+  "generatedAt": "2026-12-08T15:18:39.898Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 63.28,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Equipping crates and steering the column with signs",
@@ -41,7 +51,7 @@
           "alt": "Troops advancing at 2× speed to pick up the crate and follow the planted sign."
         }
       ],
-      "durationMs": 28137
+      "durationMs": 62919
     }
   ]
 }

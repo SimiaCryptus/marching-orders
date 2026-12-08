@@ -1,20 +1,20 @@
 1
-00:00:03,817 --> 00:00:13,097
+00:00:03,876 --> 00:00:13,156
 Marching Orders includes a full floating Level Designer where you can sculpt voxel terrain, paint Player or Enemy pods and guards, and tune every game rule.
 
 2
-00:00:14,234 --> 00:00:22,234
+00:00:14,464 --> 00:00:22,464
 The Rules and budgets tab exposes every simulation parameter, from lethal fall height and hit points to rifle range and crate budgets.
 
 3
-00:00:23,400 --> 00:00:32,840
+00:00:23,782 --> 00:00:33,222
 Under Generate, switch between pluggable map generators. Picking Maze and clicking Generate builds a complete labyrinth with traps and enemy patrols.
 
 4
-00:00:33,938 --> 00:00:41,378
+00:00:34,676 --> 00:00:42,116
 Switch to Arena for an open pitched battle between opposing columns, or load any of the twelve campaign levels to customize.
 
 5
-00:00:42,411 --> 00:00:50,571
+00:00:43,225 --> 00:00:51,385
 The Share tab exports JSON or copies a self-contained play link, and pressing Play launches your custom siege immediately.
 
