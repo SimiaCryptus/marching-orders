@@ -11,6 +11,7 @@ import { TEAM } from './units/team.js';
 import { DIR_LABELS, turnLeft, turnRight } from './units/pathing.js';
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 
 // Fixed-timestep simulation decoupled from the render frame rate (idea.md §6).
 const FIXED_DT = 1 / 60;
@@ -51,8 +52,42 @@ const DEFAULT_HINT =
  *   ?level=<url>     fetch a level JSON file (relative or absolute URL)
  *   #level=<data>    play a level embedded in the URL (created by the designer's "Copy play link")
  *   ?campaign=<n>    play level n (1-based) of the generated campaign
+ *   ?speed=<1|2|4>   simulation speed multiplier
+ *   ?iso=1           start with isometric camera enabled
  *   ?edit  /  #edit  open the level designer instead of playing
  */
+const urlSettings = createUrlSettings({
+  schema: {
+    level: { default: null },
+    campaign: {
+      default: null,
+      parse: (raw) => {
+        const n = Number(raw);
+        return Number.isInteger(n) && n >= 1 && n <= CAMPAIGN_LENGTH ? n : null;
+      },
+      serialize: (v) => String(v),
+    },
+    speed: {
+      default: SPEEDS[0],
+      parse: (raw) => {
+        const n = Number(raw);
+        return SPEEDS.includes(n) ? n : SPEEDS[0];
+      },
+      serialize: (v) => String(v),
+    },
+    iso: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    edit: {
+      default: false,
+      parse: (raw) => raw === '' || raw === '1' || raw === 'true',
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+
 function readStartupOptions() {
   const query = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
@@ -123,6 +158,18 @@ class Game {
 
   async start() {
     const opts = readStartupOptions();
+    const settings = urlSettings.read();
+    const speedIdx = SPEEDS.indexOf(settings.speed);
+    if (speedIdx > 0) {
+      this.speedIndex = speedIdx;
+      this.hud.setSpeed(SPEEDS[this.speedIndex]);
+    }
+    if (settings.iso) {
+      this.iso = true;
+      this.renderer.setIsometric(true);
+      this.hud.setIso(true);
+    }
+
     let level = null;
     let warning = null;
     try {
@@ -141,7 +188,7 @@ class Game {
     }
     this.level = level || (await loadLevel(DEFAULT_LEVEL_URL));
 
-    if (opts.edit) this.openEditor();
+    if (opts.edit) this.openEditor({ syncUrl: false });
     else this.reset();
     if (warning) this.notify(warning, 8000);
     requestAnimationFrame((t) => this.loop(t));
@@ -169,7 +216,7 @@ class Game {
   // ---- modes ----------------------------------------------------------------------
 
   /** Play any (validated) level object — used by the designer's Play button. */
-  playLevel(level, { keepCamera = false } = {}) {
+  playLevel(level, { keepCamera = false, syncUrl = true } = {}) {
     this.level = level;
     this.mode = MODE.PLAY;
     this.toggleMenu(false);
@@ -177,9 +224,17 @@ class Game {
     this.hud.setVisible(true);
     this.hud.setHint(DEFAULT_HINT);
     this.reset({ keepCamera });
+    if (syncUrl) {
+      const c = level && level.campaign;
+      if (c && Number.isInteger(c.index)) {
+        urlSettings.write({ campaign: c.index + 1, level: null, edit: false });
+      } else {
+        urlSettings.write({ campaign: null, edit: false });
+      }
+    }
   }
 
-  openEditor() {
+  openEditor({ syncUrl = true } = {}) {
     if (this.mode === MODE.EDIT) return;
     this.toggleMenu(false);
     this.mode = MODE.EDIT;
@@ -188,6 +243,7 @@ class Game {
     this.renderer.setSignPreview(null);
     this.hud.setVisible(false);
     this.editor.open(this.level, { keepCamera: !!this.sim });
+    if (syncUrl) urlSettings.write({ edit: true });
   }
   /** Index of the campaign level after the current one, or null when this is not a campaign level / it is the last. */
   get nextCampaignIndex() {
@@ -629,13 +685,16 @@ class Game {
 
   cycleSpeed() {
     this.speedIndex = (this.speedIndex + 1) % SPEEDS.length;
-    this.hud.setSpeed(SPEEDS[this.speedIndex]);
+    const speed = SPEEDS[this.speedIndex];
+    this.hud.setSpeed(speed);
+    urlSettings.write({ speed });
   }
 
   toggleIso() {
     this.iso = !this.iso;
     this.renderer.setIsometric(this.iso);
     this.hud.setIso(this.iso);
+    urlSettings.write({ iso: this.iso });
   }
 }
 
