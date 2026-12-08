@@ -9,6 +9,8 @@ import { EQUIPMENT } from './items/equipment.js';
 import { SIGNS, describeSign } from './items/sign.js';
 import { TEAM } from './units/team.js';
 import { DIR_LABELS, turnLeft, turnRight } from './units/pathing.js';
+import { themes, applyTheme } from '../themes.js';
+import { createThemeSync } from './color/themeSync.js';
 
 // Fixed-timestep simulation decoupled from the render frame rate (idea.md §6).
 const FIXED_DT = 1 / 60;
@@ -67,7 +69,9 @@ class Game {
     this.renderer = new Renderer(appRoot);
     this.hud = new Hud(hudRoot, {
       tools: TOOLS,
+      themes,
       onSelectTool: (id) => this.selectTool(this.tool && this.tool.id === id ? null : id),
+      onSelectTheme: (id) => this.themeSync?.select(id),
       onRestart: () => this.reset({ keepCamera: true }),
       onTogglePause: () => this.togglePause(),
       onToggleIso: () => this.toggleIso(),
@@ -77,6 +81,15 @@ class Game {
       onResetView: () => this.renderer.resetView(),
       onStartCampaign: () => this.startCampaign(),
       onNextLevel: () => this.playNextCampaignLevel(),
+    });
+    this.themeSync = createThemeSync({
+      gameId: 'marching-orders',
+      themes,
+      onApply: (themeId) => {
+        applyTheme(themeId);
+        this.renderer.applyThemePalette();
+        this.hud.setActiveTheme(themeId);
+      },
     });
     this.editor = new Editor(editorRoot, this.renderer, {
       onPlay: (level) => this.playLevel(level, { keepCamera: true }),
@@ -321,15 +334,16 @@ class Game {
     const own = !!sign && sign.team === TEAM.PLAYER;
     const cell = this.floorCellFromHit(hit);
 
+    const palette = this.renderer.themePalette;
     if (!this.tool) {
       const worker = this.findTroopFromHit(hit);
       if (worker && (worker.role || worker.suspended)) {
-        this.renderer.setCursor(worker.cell, 0xffd75a);
+        this.renderer.setCursor(worker.cell, palette.cursorWarn);
         this.hud.setHint(
           `Troop #${worker.id}: ${this.roleSummary(worker)} — right-click or shift-click ${worker.role ? 'pauses' : 'resumes'} it`
         );
       } else if (sign) {
-        this.renderer.setCursor(sign.cell, own ? 0xffd75a : 0xff6a6a);
+        this.renderer.setCursor(sign.cell, own ? palette.cursorWarn : palette.cursorBad);
         this.hud.setHint(
           own
             ? `${this.signSummary(sign)} — ${describeSign(sign.kind, sign.dir)}. Q / wheel rotates, right-click or shift-click picks it up`
@@ -346,7 +360,7 @@ class Game {
     if (this.tool.kind === 'crate') {
       if (cell) {
         const ok = sim.canPlaceCrate(this.tool.key, cell);
-        this.renderer.setCursor(cell, ok ? 0x7cff7c : 0xff6a6a);
+        this.renderer.setCursor(cell, ok ? palette.cursorOk : palette.cursorBad);
         this.hud.setHint(ok ? `Place ${label} here` : `Can't place ${label} here`);
       } else {
         this.renderer.setCursor(null);
@@ -358,20 +372,20 @@ class Game {
       const def = SIGNS[this.tool.key];
       if (sign) {
         if (own && sign.kind === this.tool.key && sign.def.directional) {
-          this.renderer.setCursor(sign.cell, 0xffd75a);
+          this.renderer.setCursor(sign.cell, palette.cursorWarn);
           this.hud.setHint(
             `Click or wheel to rotate this ${this.signSummary(sign)}; right-click or shift-click picks it up`
           );
         } else if (own) {
-          this.renderer.setCursor(sign.cell, 0xff6a6a);
+          this.renderer.setCursor(sign.cell, palette.cursorBad);
           this.hud.setHint(`${sign.def.label} here — right-click or shift-click to pick it up`);
         } else {
-          this.renderer.setCursor(sign.cell, 0xff6a6a);
+          this.renderer.setCursor(sign.cell, palette.cursorBad);
           this.hud.setHint(`Enemy ${sign.def.label} here — it is part of the level`);
         }
       } else if (cell) {
         const ok = sim.canPlaceSign(this.tool.key, cell);
-        this.renderer.setCursor(cell, ok ? 0x7cff7c : 0xff6a6a);
+        this.renderer.setCursor(cell, ok ? palette.cursorOk : palette.cursorBad);
         this.renderer.setSignPreview(this.tool.key, cell, this.signDir, ok);
         const facing = def.directional
           ? ` facing ${DIR_LABELS[this.signDir]} (Q / wheel rotates)`

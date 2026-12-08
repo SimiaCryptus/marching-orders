@@ -107,18 +107,18 @@ const EDITOR_CSS = `
    min-width: ${MIN_PANEL.w}px; min-height: ${MIN_PANEL.h}px; max-width: none; max-height: none;
    margin: 0; padding: 0; overflow: hidden; resize: none; }
 #editor-panel .editor-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-   cursor: move; user-select: none; flex: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+   cursor: move; user-select: none; flex: none; border-bottom: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent); }
 #editor-panel .editor-header h1 { flex: 1 1 auto; margin: 0; font-size: 15px; white-space: nowrap;
    overflow: hidden; text-overflow: ellipsis; }
 #editor-panel .editor-header .row { margin: 0; flex: none; flex-wrap: nowrap; }
 #editor-panel .status { margin: 6px 12px 0; flex: none; }
 #editor-panel .editor-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 12px 0; flex: none;
-   border-bottom: 1px solid rgba(255,255,255,0.12); }
+   border-bottom: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent); }
 #editor-panel .editor-tab { font: inherit; color: inherit; background: none; border: 1px solid transparent;
    border-bottom: none; border-radius: 6px 6px 0 0; padding: 5px 10px; margin-bottom: -1px; opacity: 0.7; cursor: pointer; }
 #editor-panel .editor-tab:hover { opacity: 1; }
-#editor-panel .editor-tab.active { opacity: 1; border-color: rgba(255,255,255,0.12);
-   background: rgba(255,255,255,0.06); }
+#editor-panel .editor-tab.active { opacity: 1; border-color: color-mix(in oklab, var(--color-border) 50%, transparent);
+   background: color-mix(in oklab, var(--color-surface-2) 80%, transparent); }
 #editor-panel .editor-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 4px 12px 12px; }
 #editor-panel .editor-page { display: none; }
 #editor-panel .editor-page.active { display: block; }
@@ -1262,7 +1262,7 @@ export class Editor {
     if (hit.type === 'unit') {
       const g = hit.batch === 'guards' ? hit.unit : null;
       if (g) {
-        r.setCursor(g.cell, 0xff6a6a);
+        r.setCursor(g.cell, r.themePalette.cursorBad);
         this.setHint(
           `${g.def.label} at ${cellStr(g.cell)} — right-click removes it${t.kind === 'guard' ? ' (click toggles)' : ''}`
         );
@@ -1346,7 +1346,7 @@ export class Editor {
         const def = SIGNS[t.key];
         const s = this.signAt(target);
         if (!this.isFloor(target)) {
-          r.setCursor(target, 0xff6a6a);
+          r.setCursor(target, r.themePalette.cursorBad);
           this.setHint(`${t.label}: needs an air cell with solid ground below`);
         } else if (s && s.kind === t.key && s.team === this.team) {
           this.setHint(
@@ -1366,7 +1366,7 @@ export class Editor {
       case 'crate': {
         const cr = this.crateAt(target);
         if (!this.isFloor(target)) {
-          r.setCursor(target, 0xff6a6a);
+          r.setCursor(target, r.themePalette.cursorBad);
           this.setHint(`${t.label}: needs an air cell with solid ground below`);
         } else if (cr && cr.kind === t.key && cr.team === this.team) {
           this.setHint(`Remove the ${team} ${t.label} at ${c}`);

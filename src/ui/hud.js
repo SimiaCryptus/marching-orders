@@ -21,7 +21,7 @@ const HUD_CSS = `
    max-width: min(80ch, calc(100vw - 24px)); white-space: normal; overflow: visible;
    text-overflow: clip; outline: none; }
 #hud-menu { position: fixed; inset: 0; z-index: 30; pointer-events: auto; display: flex;
-  align-items: center; justify-content: center; background: rgba(8, 10, 16, 0.55); }
+  align-items: center; justify-content: center; background: color-mix(in oklab, var(--color-canvas) 62%, transparent); }
 #hud-menu.hidden { display: none; }
 #hud-menu .card { min-width: 280px; }
 #hud-menu .row { flex-wrap: wrap; gap: 6px; }
@@ -146,6 +146,33 @@ export class Hud {
       })
     );
     menuCard.append(menuTitle, menuText, menuRow);
+    this.themeChips = new Map();
+    if (Array.isArray(handlers.themes) && handlers.themes.length) {
+      const picker = el('div', 'theme-picker');
+      const label = el('div', 'theme-picker-label');
+      label.textContent = 'Theme';
+      const grid = el('div', 'theme-picker-grid');
+      for (const theme of handlers.themes) {
+        const chip = el('button', 'theme-chip');
+        chip.type = 'button';
+        chip.dataset.themeId = theme.id;
+        const swatches = el('span', 'theme-chip-swatches');
+        for (const color of [theme.swatches?.canvas, theme.swatches?.brand, theme.swatches?.accent]) {
+          if (!color) continue;
+          const dot = el('span', 'theme-chip-dot');
+          dot.style.background = color;
+          swatches.append(dot);
+        }
+        const name = el('span');
+        name.textContent = theme.label || theme.id;
+        chip.append(swatches, name);
+        chip.addEventListener('click', () => handlers.onSelectTheme?.(theme.id));
+        grid.append(chip);
+        this.themeChips.set(theme.id, chip);
+      }
+      picker.append(label, grid);
+      menuCard.append(picker);
+    }
     this.menu.append(menuCard);
     this.menu.addEventListener('click', (e) => {
       if (e.target === this.menu) close();
@@ -329,5 +356,14 @@ export class Hud {
 
   hideEnd() {
     this.overlay.classList.add('hidden');
+  }
+
+  setActiveTheme(themeId) {
+    if (!this.themeChips) return;
+    for (const [id, chip] of this.themeChips) {
+      const active = id === themeId;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
   }
 }

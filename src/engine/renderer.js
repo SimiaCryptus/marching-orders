@@ -7,6 +7,7 @@ import { DIRS } from '../units/pathing.js';
 import { EQUIPMENT } from '../items/equipment.js';
 import { SIGNS } from '../items/sign.js';
 import { TEAM, TEAM_COLORS } from '../units/team.js';
+import { readScenePalette } from '../color/sceneTheme.js';
 
 const WHITE = new THREE.Color(0xffffff);
 
@@ -182,8 +183,9 @@ class Particles {
 export class Renderer {
   constructor(container) {
     this.container = container;
+    this.themePalette = readScenePalette();
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x1a2130);
+    this.scene.background = new THREE.Color(this.themePalette.canvas);
     this.camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
 
     this.gl = new THREE.WebGLRenderer({ antialias: true });
@@ -201,8 +203,13 @@ export class Renderer {
     this.controls.screenSpacePanning = false;
     this.controls.zoomToCursor = true; // the wheel zooms toward whatever is under the pointer
 
-    this.scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a3a2a, 0.9));
-    this.sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    this.hemiLight = new THREE.HemisphereLight(
+      this.themePalette.sky,
+      this.themePalette.ground,
+      0.9
+    );
+    this.scene.add(this.hemiLight);
+    this.sun = new THREE.DirectionalLight(this.themePalette.sun, 1.6);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.bias = -0.0005;
@@ -862,6 +869,15 @@ export class Renderer {
 
   render() {
     this.gl.render(this.scene, this.camera);
+  }
+
+  /** Refresh Three.js background and lighting from live ThemeCAD CSS custom properties. */
+  applyThemePalette() {
+    this.themePalette = readScenePalette();
+    this.scene.background.setHex(this.themePalette.canvas);
+    this.hemiLight.color.setHex(this.themePalette.sky);
+    this.hemiLight.groundColor.setHex(this.themePalette.ground);
+    this.sun.color.setHex(this.themePalette.sun);
   }
 
   /** Objects the input system may raycast against. */
