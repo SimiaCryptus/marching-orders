@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-campaign-and-levels",
+  "title": "Episode 3 — Campaign Progression & Custom Levels",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T14:37:01.189Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.",
+          "imageRelPath": "screenshots/01-assault-menu.png",
+          "alt": "Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Campaign Level 1 generated deterministically with a starter siege layout.",
+          "imageRelPath": "screenshots/02-campaign-level-1.png",
+          "alt": "Campaign Level 1 generated deterministically with a starter siege layout."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Campaign Level 4 in isometric view showing deeper fortifications and hazards.",
+          "imageRelPath": "screenshots/03-campaign-level-4.png",
+          "alt": "Campaign Level 4 in isometric view showing deeper fortifications and hazards."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json.",
+          "imageRelPath": "screenshots/04-custom-trenches-level.png",
+          "alt": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json."
+        }
+      ],
+      "durationMs": 28195
+    }
+  ]
+}

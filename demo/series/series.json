@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T14:37:15.580Z",
+  "episodes": [
+    {
+      "slug": "01-battlefield-overview",
+      "title": "Episode 1 — Battlefield Overview & Camera",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-steering-and-crates",
+      "title": "Episode 2 — Equipment Crates & Directional Signs",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-campaign-and-levels",
+      "title": "Episode 3 — Campaign Progression & Custom Levels",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-level-designer",
+      "title": "Episode 4 — Level Designer, Generators & Sharing",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}

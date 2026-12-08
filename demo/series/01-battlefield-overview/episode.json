@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-battlefield-overview",
+  "title": "Episode 1 — Battlefield Overview & Camera",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T14:36:04.567Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Battlefield overview, camera orbit, isometric mode, and speed controls",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Tutorial Outpost loaded in perspective 3D view with the marching column leaving the drop pod.",
+          "imageRelPath": "screenshots/01-perspective-overview.png",
+          "alt": "Tutorial Outpost loaded in perspective 3D view with the marching column leaving the drop pod."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Orbited camera angle highlighting the dirt wall, yard, and stone keep.",
+          "imageRelPath": "screenshots/02-orbited-angle.png",
+          "alt": "Orbited camera angle highlighting the dirt wall, yard, and stone keep."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Isometric tactical view enabled for clean sightlines across the siege.",
+          "imageRelPath": "screenshots/03-isometric-view.png",
+          "alt": "Isometric tactical view enabled for clean sightlines across the siege."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Simulation paused at 4× speed setting while planning placements.",
+          "imageRelPath": "screenshots/04-paused-tactical-plan.png",
+          "alt": "Simulation paused at 4× speed setting while planning placements."
+        }
+      ],
+      "durationMs": 36093
+    }
+  ]
+}

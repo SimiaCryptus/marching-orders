@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-level-designer",
+  "title": "Episode 4 — Level Designer, Generators & Sharing",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T14:37:15.119Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Level Designer tools, rules, procedural generators, and instant play",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
+          "imageRelPath": "screenshots/01-designer-tools.png",
+          "alt": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
+          "imageRelPath": "screenshots/02-rules-and-budgets.png",
+          "alt": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Procedural Maze level generated live inside the 3D designer viewport.",
+          "imageRelPath": "screenshots/03-generated-maze.png",
+          "alt": "Procedural Maze level generated live inside the 3D designer viewport."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Procedural Arena map generated for open opposing-column skirmishes.",
+          "imageRelPath": "screenshots/04-generated-arena.png",
+          "alt": "Procedural Arena map generated for open opposing-column skirmishes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Share tab offering JSON download, clipboard copy, and self-contained play URLs.",
+          "imageRelPath": "screenshots/05-share-tab.png",
+          "alt": "Share tab offering JSON download, clipboard copy, and self-contained play URLs."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Generated Arena level launched directly into live play from the designer.",
+          "imageRelPath": "screenshots/06-playing-generated-arena.png",
+          "alt": "Generated Arena level launched directly into live play from the designer."
+        }
+      ],
+      "durationMs": 13791
+    }
+  ]
+}

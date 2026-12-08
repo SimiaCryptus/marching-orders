@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-steering-and-crates",
+  "title": "Episode 2 — Equipment Crates & Directional Signs",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-08T14:36:32.865Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Equipping crates and steering the column with signs",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Equipment crate popout listing all tactical kits and remaining budgets.",
+          "imageRelPath": "screenshots/01-crates-popout.png",
+          "alt": "Equipment crate popout listing all tactical kits and remaining budgets."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pickaxe crate selected and dropped in the path of the advancing column.",
+          "imageRelPath": "screenshots/02-pickaxe-placed.png",
+          "alt": "Pickaxe crate selected and dropped in the path of the advancing column."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Rotatable Arrow sign planted on the terrain to steer approaching troops.",
+          "imageRelPath": "screenshots/03-arrow-sign-planted.png",
+          "alt": "Rotatable Arrow sign planted on the terrain to steer approaching troops."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Troops advancing at 2× speed to pick up the crate and follow the planted sign.",
+          "imageRelPath": "screenshots/04-column-in-motion.png",
+          "alt": "Troops advancing at 2× speed to pick up the crate and follow the planted sign."
+        }
+      ],
+      "durationMs": 28137
+    }
+  ]
+}
