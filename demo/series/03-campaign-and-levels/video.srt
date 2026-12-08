@@ -1,20 +1,20 @@
 1
-00:00:03,830 --> 00:00:11,670
+00:00:03,852 --> 00:00:11,612
 Marching Orders ships with a twelve-level procedural campaign plus support for standalone JSON levels loaded directly from the URL.
 
 2
-00:00:12,165 --> 00:00:20,885
+00:00:12,134 --> 00:00:20,774
 Opening the Assault Menu automatically pauses the simulation, giving you quick access to restart, launch the campaign, or jump into the level designer.
 
 3
-00:00:22,072 --> 00:00:30,712
+00:00:21,991 --> 00:00:30,311
 Click Campaign to start level one. Every campaign map is deterministically built with a balanced toolkit budget matched to its obstacles.
 
 4
-00:00:33,816 --> 00:00:41,096
+00:00:34,617 --> 00:00:41,657
 Later stages like Campaign level four ramp up corridor length, enemy patrols, and fortified stone keeps.
 
 5
-00:00:42,153 --> 00:00:50,553
+00:00:42,768 --> 00:00:51,088
 You can also load hand-authored levels such as Trenches via the level query parameter, complete with mud, bridges, and custom rules.
 
