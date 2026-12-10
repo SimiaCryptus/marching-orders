@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#566380"/>
+      <stop offset="100%" stop-color="#212a40"/>
+    </linearGradient>
+    <linearGradient id="goldSign" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe078"/>
+      <stop offset="100%" stop-color="#e39a12"/>
+    </linearGradient>
+    <linearGradient id="troopTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ad4ff"/>
+      <stop offset="100%" stop-color="#4c9aff"/>
+    </linearGradient>
+    <linearGradient id="gateGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5c2"/>
+      <stop offset="100%" stop-color="#f0b429"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)" stroke="url(#rim)" stroke-width="4.5"/>
+
+  <!-- Diorama centered optically inside badge with generous corner padding -->
+  <g transform="translate(18, -10)">
+    <!-- Subtle ground shadow -->
+    <ellipse cx="242" cy="396" rx="164" ry="40" fill="#04060b" opacity="0.65"/>
+
+    <!-- Voxel Fortified Keep / Tower (Upper Right) -->
+    <!-- Left shaded face -->
+    <polygon points="248,176 320,218 320,352 248,310" fill="#3e506e" stroke="#222d42" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Right darker face -->
+    <polygon points="320,218 392,176 392,310 320,352" fill="#2a3750" stroke="#1a2233" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Top terrace -->
+    <polygon points="320,134 392,176 320,218 248,176" fill="#637aa3" stroke="#222d42" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Tower Crenellations (4 isometric voxel merlons) -->
+    <!-- Back merlon -->
+    <polygon points="320,104 345,118 320,132 295,118" fill="#859ec9"/>
+    <polygon points="295,118 320,132 320,156 295,142" fill="#4b5e80"/>
+    <polygon points="320,132 345,118 345,142 320,156" fill="#32415c"/>
+    <!-- Left merlon -->
+    <polygon points="266,136 291,150 266,164 241,150" fill="#859ec9"/>
+    <polygon points="241,150 266,164 266,188 241,174" fill="#4b5e80"/>
+    <polygon points="266,164 291,150 291,174 266,188" fill="#32415c"/>
+    <!-- Right merlon -->
+    <polygon points="374,136 399,150 374,164 349,150" fill="#859ec9"/>
+    <polygon points="349,150 374,164 374,188 349,174" fill="#4b5e80"/>
+    <polygon points="374,164 399,150 399,174 374,188" fill="#32415c"/>
+    <!-- Front merlon -->
+    <polygon points="320,168 345,182 320,196 295,182" fill="#95aed9"/>
+    <polygon points="295,182 320,196 320,220 295,206" fill="#52678c"/>
+    <polygon points="320,196 345,182 345,206 320,220" fill="#364663"/>
+
+    <!-- Glowing Objective Vault Gate on Tower left face -->
+    <polygon points="268,244 300,262 300,324 268,306" fill="#e09a14"/>
+    <polygon points="274,252 294,264 294,318 274,306" fill="url(#gateGlow)"/>
+
+    <!-- Voxel side plinth for the planted directional sign -->
+    <polygon points="134,254 180,280 134,306 88,280" fill="#4f658a" stroke="#222d42" stroke-width="2"/>
+    <polygon points="88,280 134,306 134,334 88,308" fill="#33435e" stroke="#222d42" stroke-width="2"/>
+    <polygon points="134,306 180,280 180,308 134,334" fill="#232f45" stroke="#1b2436" stroke-width="2"/>
+
+    <!-- Stepped Isometric Voxel Terrain / Stairway -->
+    <!-- Step 3 (upper step near gate) -->
+    <polygon points="222,286 274,316 222,346 170,316" fill="#5a7299" stroke="#222d42" stroke-width="2.2"/>
+    <polygon points="170,316 222,346 222,378 170,348" fill="#3a4b69" stroke="#222d42" stroke-width="2.2"/>
+    <polygon points="222,346 274,316 274,348 222,378" fill="#27344c" stroke="#222d42" stroke-width="2.2"/>
+
+    <!-- Step 2 (middle step) -->
+    <polygon points="168,318 220,348 168,378 116,348" fill="#52698f" stroke="#222d42" stroke-width="2.2"/>
+    <polygon points="116,348 168,378 168,408 116,378" fill="#344460" stroke="#222d42" stroke-width="2.2"/>
+    <polygon points="168,378 220,348 220,378 168,408" fill="#232f45" stroke="#1b2436" stroke-width="2.2"/>
+
+    <!-- Step 1 (front-left landing) -->
+    <polygon points="114,350 166,380 114,410 62,380" fill="#495f82" stroke="#222d42" stroke-width="2.2"/>
+    <polygon points="62,380 114,410 114,432 62,402" fill="#2d3b54" stroke="#1b2436" stroke-width="2.2"/>
+    <polygon points="114,410 166,380 166,402 114,432" fill="#1f2a3d" stroke="#1b2436" stroke-width="2.2"/>
+
+    <!-- Marching Voxel Troopers (chunkier, bright cyan-blue helmets + green visors) -->
+    <!-- Trooper 1 (lead, on Step 3) -->
+    <g transform="translate(224, 256)">
+      <ellipse cx="0" cy="48" rx="18" ry="8" fill="#101826" opacity="0.55"/>
+      <polygon points="0,-14 24,0 0,14 -24,0" fill="url(#troopTop)"/>
+      <polygon points="-24,0 0,14 0,48 -24,34" fill="#3a82e6"/>
+      <polygon points="0,14 24,0 24,34 0,48" fill="#2058ab"/>
+      <polygon points="4,9 20,0 20,12 4,21" fill="#7ee787"/>
+    </g>
+
+    <!-- Trooper 2 (middle, on Step 2) -->
+    <g transform="translate(170, 288)">
+      <ellipse cx="0" cy="48" rx="18" ry="8" fill="#101826" opacity="0.55"/>
+      <polygon points="0,-14 24,0 0,14 -24,0" fill="url(#troopTop)"/>
+      <polygon points="-24,0 0,14 0,48 -24,34" fill="#3a82e6"/>
+      <polygon points="0,14 24,0 24,34 0,48" fill="#2058ab"/>
+      <polygon points="4,9 20,0 20,12 4,21" fill="#7ee787"/>
+    </g>
+
+    <!-- Trooper 3 (rear, on Step 1) -->
+    <g transform="translate(116, 320)">
+      <ellipse cx="0" cy="48" rx="18" ry="8" fill="#101826" opacity="0.55"/>
+      <polygon points="0,-14 24,0 0,14 -24,0" fill="url(#troopTop)"/>
+      <polygon points="-24,0 0,14 0,48 -24,34" fill="#3a82e6"/>
+      <polygon points="0,14 24,0 24,34 0,48" fill="#2058ab"/>
+      <polygon points="4,9 20,0 20,12 4,21" fill="#7ee787"/>
+    </g>
+
+    <!-- Planted Directional Arrow Sign (firmly anchored on voxel plinth, with 3D rim depth) -->
+    <!-- Sign post planted into plinth at (134, 280) -->
+    <rect x="126" y="198" width="16" height="86" rx="4" fill="#9c7038" stroke="#473216" stroke-width="2.5"/>
+    <!-- 3D extrusion backing of sign board -->
+    <rect x="82" y="122" width="114" height="88" rx="16" fill="#a86d0a"/>
+    <!-- Main golden sign face -->
+    <rect x="76" y="116" width="114" height="88" rx="16" fill="url(#goldSign)" stroke="#fff2bd" stroke-width="3.5"/>
+    <!-- Bold directional arrow pointing right/up-right toward the tower -->
+    <path d="M 100,166 L 146,154 L 138,137 L 170,150 L 148,180 L 147,166 L 104,178 Z" fill="#141926"/>
+  </g>
+</svg>

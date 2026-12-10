@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d1322" stroke="#4a5878" stroke-width="2.5"/>
+  <!-- Bold voxel keep / crenellated tower on right -->
+  <path d="M 34,14 H 41 V 20 H 46 V 14 H 54 V 52 H 34 Z" fill="#5e769e"/>
+  <!-- Glowing amber objective gate -->
+  <rect x="39" y="34" width="10" height="18" rx="1.5" fill="#ffd166"/>
+  <!-- Bold golden directional arrow steering into the tower -->
+  <path d="M 10,22 H 21 V 15 L 32,26 L 21,37 V 30 H 10 Z" fill="#f0b429"/>
+  <!-- Marching cyan-blue voxel trooper cube -->
+  <rect x="12" y="39" width="14" height="13" rx="2.5" fill="#58a6ff"/>
+  <rect x="20" y="42" width="5" height="4" rx="1" fill="#7ee787"/>
+</svg>

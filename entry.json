@@ -5,6 +5,7 @@
     "href": "index.html",
     "readme": "README.md",
     "video": "/videos/demo_marching_orders.mp4",
+    "thumbnail": "logo.svg",
     "order": 5,
     "section": "games",
     "icon": "MO",
