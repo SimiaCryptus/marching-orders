@@ -3,8 +3,8 @@
   "slug": "01-battlefield-overview",
   "title": "Episode 1 — Battlefield Overview & Camera",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:17:29.926Z",
-  "clockOriginEpochMs": 1796742977322,
+  "generatedAt": "2026-12-10T19:51:55.371Z",
+  "clockOriginEpochMs": 1796932243394,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 65200,
-    "rawVideoDurationMs": 64680
+    "durationMs": 64640,
+    "rawVideoDurationMs": 64120
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2554,
-      "durationMs": 2544,
+      "startMs": 9,
+      "endMs": 2551,
+      "durationMs": 2542,
       "label": "Battlefield Overview"
     },
     "gameplay": {
-      "startMs": 2554,
-      "endMs": 60784,
-      "durationMs": 58230,
+      "startMs": 2551,
+      "endMs": 60260,
+      "durationMs": 57709,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 60784,
-      "endMs": 64751,
-      "durationMs": 3967,
+      "startMs": 60260,
+      "endMs": 64215,
+      "durationMs": 3955,
       "label": "Explore Marching Orders · Voxel Siege"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Battlefield overview, camera orbit, isometric mode, and speed controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 64753,
-        "durationMs": 64868
+        "endMs": 64217,
+        "durationMs": 64327
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Battlefield Overview",
-      "startMs": 10,
-      "endMs": 2554,
+      "startMs": 9,
+      "endMs": 2551,
       "box": {
-        "x": 164.3,
-        "y": 303.4,
-        "width": 1111.5,
-        "height": 411.6,
-        "normX": 0.1141,
-        "normY": 0.3034,
-        "normWidth": 0.7718,
-        "normHeight": 0.4116
+        "x": 165.1,
+        "y": 305.5,
+        "width": 1109.7,
+        "height": 410.9,
+        "normX": 0.1147,
+        "normY": 0.3055,
+        "normWidth": 0.7706,
+        "normHeight": 0.4109
       },
       "data": {
         "badge": "Episode 1",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2544
+      "durationMs": 2542
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4178,
-      "endMs": 13538,
+      "startMs": 4235,
+      "endMs": 13595,
       "durationMs": 9360,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "perspective-overview",
-      "startMs": 14152,
-      "endMs": 14840,
+      "startMs": 14231,
+      "endMs": 14905,
       "data": {
         "slug": "perspective-overview",
         "narrative": "Tutorial Outpost loaded in perspective 3D view with the marching column leaving the drop pod.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 688
+      "durationMs": 674
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14841,
-      "endMs": 23721,
+      "startMs": 14905,
+      "endMs": 23785,
       "durationMs": 8880,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "screenshot",
       "label": "orbited-angle",
-      "startMs": 31491,
-      "endMs": 32189,
+      "startMs": 31001,
+      "endMs": 31686,
       "data": {
         "slug": "orbited-angle",
         "narrative": "Orbited camera angle highlighting the dirt wall, yard, and stone keep.",
@@ -130,13 +130,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 698
+      "durationMs": 685
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 32189,
-      "endMs": 38829,
+      "startMs": 31686,
+      "endMs": 38326,
       "durationMs": 6640,
       "data": {
         "cueIndex": 3,
@@ -149,8 +149,8 @@
     {
       "kind": "click",
       "label": "Isometric [I]",
-      "startMs": 34611,
-      "endMs": 35771,
+      "startMs": 34116,
+      "endMs": 35380,
       "point": {
         "x": 1154.2,
         "y": 39.5,
@@ -174,16 +174,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32190
+        "glideStartMs": 31686
       },
       "id": 7,
-      "durationMs": 1160
+      "durationMs": 1264
     },
     {
       "kind": "screenshot",
       "label": "isometric-view",
-      "startMs": 39463,
-      "endMs": 40095,
+      "startMs": 38948,
+      "endMs": 39566,
       "data": {
         "slug": "isometric-view",
         "narrative": "Isometric tactical view enabled for clean sightlines across the siege.",
@@ -191,13 +191,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 632
+      "durationMs": 618
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 40095,
-      "endMs": 47375,
+      "startMs": 39566,
+      "endMs": 46846,
       "durationMs": 7280,
       "data": {
         "cueIndex": 4,
@@ -210,8 +210,8 @@
     {
       "kind": "click",
       "label": "Speed 1× [F]",
-      "startMs": 42404,
-      "endMs": 43501,
+      "startMs": 41853,
+      "endMs": 42951,
       "point": {
         "x": 1046,
         "y": 39.5,
@@ -235,16 +235,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40096
+        "glideStartMs": 39566
       },
       "id": 10,
-      "durationMs": 1097
+      "durationMs": 1098
     },
     {
       "kind": "click",
       "label": "Speed 2× [F]",
-      "startMs": 45854,
-      "endMs": 46979,
+      "startMs": 45338,
+      "endMs": 46442,
       "point": {
         "x": 1046,
         "y": 39.5,
@@ -268,16 +268,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43610
+        "glideStartMs": 43056
       },
       "id": 11,
-      "durationMs": 1125
+      "durationMs": 1104
     },
     {
       "kind": "click",
       "label": "Pause [Space]",
-      "startMs": 49370,
-      "endMs": 50490,
+      "startMs": 48809,
+      "endMs": 49942,
       "point": {
         "x": 932,
         "y": 39.5,
@@ -301,16 +301,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47085
+        "glideStartMs": 46550
       },
       "id": 12,
-      "durationMs": 1120
+      "durationMs": 1133
     },
     {
       "kind": "screenshot",
       "label": "paused-tactical-plan",
-      "startMs": 50702,
-      "endMs": 51332,
+      "startMs": 50147,
+      "endMs": 50775,
       "data": {
         "slug": "paused-tactical-plan",
         "narrative": "Simulation paused at 4× speed setting while planning placements.",
@@ -318,13 +318,13 @@
         "index": 4
       },
       "id": 13,
-      "durationMs": 630
+      "durationMs": 628
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 51332,
-      "endMs": 59732,
+      "startMs": 50775,
+      "endMs": 59175,
       "durationMs": 8400,
       "data": {
         "cueIndex": 5,
@@ -337,8 +337,8 @@
     {
       "kind": "click",
       "label": "Isometric [I]",
-      "startMs": 53619,
-      "endMs": 54582,
+      "startMs": 53041,
+      "endMs": 53979,
       "point": {
         "x": 1154.2,
         "y": 39.5,
@@ -362,16 +362,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 51332
+        "glideStartMs": 50775
       },
       "id": 15,
-      "durationMs": 963
+      "durationMs": 938
     },
     {
       "kind": "click",
       "label": "Reset view [V]",
-      "startMs": 56361,
-      "endMs": 57276,
+      "startMs": 55853,
+      "endMs": 56764,
       "point": {
         "x": 1267.3,
         "y": 39.5,
@@ -395,16 +395,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54583
+        "glideStartMs": 53979
       },
       "id": 16,
-      "durationMs": 915
+      "durationMs": 911
     },
     {
       "kind": "click",
       "label": "Resume [Space]",
-      "startMs": 59745,
-      "endMs": 60662,
+      "startMs": 59185,
+      "endMs": 60140,
       "point": {
         "x": 925.3,
         "y": 39.5,
@@ -428,16 +428,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57276
+        "glideStartMs": 56764
       },
       "id": 17,
-      "durationMs": 917
+      "durationMs": 955
     },
     {
       "kind": "splash_outro",
       "label": "Explore Marching Orders · Voxel Siege",
-      "startMs": 60784,
-      "endMs": 64751,
+      "startMs": 60260,
+      "endMs": 64215,
       "box": {
         "x": 168.4,
         "y": 230.6,
@@ -454,18 +454,18 @@
         "installCmd": "npx serve games/marching-orders",
         "theme": "newGame",
         "qrBox": {
-          "x": 946.5,
-          "y": 372.2,
-          "width": 255.2,
-          "height": 281.9,
-          "normX": 0.6573,
-          "normY": 0.3722,
-          "normWidth": 0.1772,
-          "normHeight": 0.2819
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
         }
       },
       "id": 18,
-      "durationMs": 3967
+      "durationMs": 3955
     }
   ]
 }

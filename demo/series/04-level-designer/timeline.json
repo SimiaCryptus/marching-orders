@@ -3,8 +3,8 @@
   "slug": "04-level-designer",
   "title": "Episode 4 — Level Designer, Generators & Sharing",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:20:46.844Z",
-  "clockOriginEpochMs": 1796743184338,
+  "generatedAt": "2026-12-10T19:55:12.276Z",
+  "clockOriginEpochMs": 1796932450413,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 57000,
-    "rawVideoDurationMs": 56480
+    "durationMs": 56800,
+    "rawVideoDurationMs": 56280
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2491,
-      "durationMs": 2489,
+      "startMs": 5,
+      "endMs": 2512,
+      "durationMs": 2507,
       "label": "Level Designer & Generators"
     },
     "gameplay": {
-      "startMs": 2491,
-      "endMs": 52617,
-      "durationMs": 50126,
+      "startMs": 2512,
+      "endMs": 52402,
+      "durationMs": 49890,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 52617,
-      "endMs": 56552,
-      "durationMs": 3935,
+      "startMs": 52402,
+      "endMs": 56324,
+      "durationMs": 3922,
       "label": "Explore Marching Orders · Voxel Siege"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Level Designer tools, rules, procedural generators, and instant play",
         "status": "passed",
         "startMs": 0,
-        "endMs": 56554,
-        "durationMs": 56620
+        "endMs": 56325,
+        "durationMs": 56390
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Level Designer & Generators",
-      "startMs": 2,
-      "endMs": 2491,
+      "startMs": 5,
+      "endMs": 2512,
       "box": {
-        "x": 168.4,
-        "y": 313.7,
-        "width": 1103.2,
-        "height": 408.5,
-        "normX": 0.1169,
-        "normY": 0.3137,
-        "normWidth": 0.7661,
-        "normHeight": 0.4085
+        "x": 165.1,
+        "y": 305.5,
+        "width": 1109.7,
+        "height": 410.9,
+        "normX": 0.1147,
+        "normY": 0.3055,
+        "normWidth": 0.7706,
+        "normHeight": 0.4109
       },
       "data": {
         "badge": "Episode 4",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2489
+      "durationMs": 2507
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3876,
-      "endMs": 13156,
+      "startMs": 3888,
+      "endMs": 13168,
       "durationMs": 9280,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "designer-tools",
-      "startMs": 13787,
-      "endMs": 14464,
+      "startMs": 13793,
+      "endMs": 14450,
       "data": {
         "slug": "designer-tools",
         "narrative": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 677
+      "durationMs": 657
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14464,
-      "endMs": 22464,
+      "startMs": 14451,
+      "endMs": 22451,
       "durationMs": 8000,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "Rules & budgets",
-      "startMs": 16904,
-      "endMs": 18085,
+      "startMs": 16826,
+      "endMs": 17858,
       "point": {
         "x": 1217.3,
         "y": 113,
@@ -146,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14464
+        "glideStartMs": 14451
       },
       "id": 5,
-      "durationMs": 1181
+      "durationMs": 1032
     },
     {
       "kind": "screenshot",
       "label": "rules-and-budgets",
-      "startMs": 23101,
-      "endMs": 23782,
+      "startMs": 23066,
+      "endMs": 23731,
       "data": {
         "slug": "rules-and-budgets",
         "narrative": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
@@ -163,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 681
+      "durationMs": 665
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23782,
-      "endMs": 33222,
+      "startMs": 23732,
+      "endMs": 33172,
       "durationMs": 9440,
       "data": {
         "cueIndex": 3,
@@ -182,8 +182,8 @@
     {
       "kind": "click",
       "label": "Generate",
-      "startMs": 26152,
-      "endMs": 27211,
+      "startMs": 26102,
+      "endMs": 27160,
       "point": {
         "x": 1325.4,
         "y": 113,
@@ -207,16 +207,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23783
+        "glideStartMs": 23732
       },
       "id": 8,
-      "durationMs": 1059
+      "durationMs": 1058
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 27211,
-      "endMs": 30285,
+      "startMs": 27160,
+      "endMs": 30245,
       "point": {
         "x": 1356,
         "y": 216,
@@ -241,13 +241,13 @@
         "value": "maze"
       },
       "id": 9,
-      "durationMs": 3074
+      "durationMs": 3085
     },
     {
       "kind": "click",
       "label": "Generate",
-      "startMs": 32712,
-      "endMs": 33953,
+      "startMs": 32621,
+      "endMs": 33788,
       "point": {
         "x": 1097.3,
         "y": 616.5,
@@ -271,16 +271,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30286
+        "glideStartMs": 30246
       },
       "id": 10,
-      "durationMs": 1241
+      "durationMs": 1167
     },
     {
       "kind": "screenshot",
       "label": "generated-maze",
-      "startMs": 34067,
-      "endMs": 34676,
+      "startMs": 33887,
+      "endMs": 34491,
       "data": {
         "slug": "generated-maze",
         "narrative": "Procedural Maze level generated live inside the 3D designer viewport.",
@@ -288,13 +288,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 609
+      "durationMs": 604
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34676,
-      "endMs": 42116,
+      "startMs": 34491,
+      "endMs": 41931,
       "durationMs": 7440,
       "data": {
         "cueIndex": 4,
@@ -307,8 +307,8 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 34676,
-      "endMs": 37546,
+      "startMs": 34491,
+      "endMs": 37410,
       "point": {
         "x": 1356,
         "y": 276,
@@ -333,13 +333,13 @@
         "value": "arena"
       },
       "id": 13,
-      "durationMs": 2870
+      "durationMs": 2919
     },
     {
       "kind": "click",
       "label": "Generate",
-      "startMs": 39764,
-      "endMs": 40939,
+      "startMs": 39593,
+      "endMs": 40788,
       "point": {
         "x": 1097.3,
         "y": 533.9,
@@ -363,16 +363,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37546
+        "glideStartMs": 37410
       },
       "id": 14,
-      "durationMs": 1175
+      "durationMs": 1195
     },
     {
       "kind": "screenshot",
       "label": "generated-arena",
-      "startMs": 42706,
-      "endMs": 43225,
+      "startMs": 42528,
+      "endMs": 43060,
       "data": {
         "slug": "generated-arena",
         "narrative": "Procedural Arena map generated for open opposing-column skirmishes.",
@@ -380,13 +380,13 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 519
+      "durationMs": 532
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43225,
-      "endMs": 51385,
+      "startMs": 43060,
+      "endMs": 51220,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -399,8 +399,8 @@
     {
       "kind": "click",
       "label": "Share",
-      "startMs": 45213,
-      "endMs": 46131,
+      "startMs": 45074,
+      "endMs": 46064,
       "point": {
         "x": 1066.8,
         "y": 204,
@@ -424,16 +424,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43225
+        "glideStartMs": 43060
       },
       "id": 17,
-      "durationMs": 918
+      "durationMs": 990
     },
     {
       "kind": "screenshot",
       "label": "share-tab",
-      "startMs": 46221,
-      "endMs": 46759,
+      "startMs": 46154,
+      "endMs": 46661,
       "data": {
         "slug": "share-tab",
         "narrative": "Share tab offering JSON download, clipboard copy, and self-contained play URLs.",
@@ -441,13 +441,13 @@
         "index": 5
       },
       "id": 18,
-      "durationMs": 538
+      "durationMs": 507
     },
     {
       "kind": "click",
       "label": "▶ Play [P]",
-      "startMs": 48754,
-      "endMs": 49850,
+      "startMs": 48650,
+      "endMs": 49792,
       "point": {
         "x": 1189.5,
         "y": 51,
@@ -471,16 +471,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46759
+        "glideStartMs": 46662
       },
       "id": 19,
-      "durationMs": 1096
+      "durationMs": 1142
     },
     {
       "kind": "screenshot",
       "label": "playing-generated-arena",
-      "startMs": 51977,
-      "endMs": 52526,
+      "startMs": 51807,
+      "endMs": 52313,
       "data": {
         "slug": "playing-generated-arena",
         "narrative": "Generated Arena level launched directly into live play from the designer.",
@@ -488,13 +488,13 @@
         "index": 6
       },
       "id": 20,
-      "durationMs": 549
+      "durationMs": 506
     },
     {
       "kind": "splash_outro",
       "label": "Explore Marching Orders · Voxel Siege",
-      "startMs": 52617,
-      "endMs": 56552,
+      "startMs": 52402,
+      "endMs": 56324,
       "box": {
         "x": 168.4,
         "y": 230.6,
@@ -522,7 +522,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3935
+      "durationMs": 3922
     }
   ]
 }

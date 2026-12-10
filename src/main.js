@@ -2,13 +2,14 @@ import { Renderer } from './engine/renderer.js';
 import { Input } from './engine/input.js';
 import { loadLevel, buildWorld, decodeLevelHash } from './world/level-loader.js';
 import { buildCampaignLevel, CAMPAIGN_LENGTH } from './world/level-builder.js';
+import { buildClassicLevel, CLASSIC_LEVEL_COUNT } from './world/classic-levels.js';
 import { Simulation, GAME_STATUS } from './simulation.js';
 import { Hud } from './ui/hud.js';
 import { Editor } from './ui/editor.js';
 import { EQUIPMENT } from './items/equipment.js';
 import { SIGNS, describeSign } from './items/sign.js';
 import { TEAM } from './units/team.js';
-import { DIR_LABELS, turnLeft, turnRight } from './units/pathing.js';
+import { DIR_LABELS, turnAround, turnLeft, turnRight } from './units/pathing.js';
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
@@ -20,6 +21,50 @@ const SPEEDS = [1, 2, 4];
 const DEFAULT_LEVEL_URL = new URL('./levels/tutorial-outpost.json', import.meta.url);
 
 const MODE = Object.freeze({ PLAY: 'play', EDIT: 'edit' });
+
+const RECORDS_KEY_SIGNATURE = 'marching-orders:records:signature';
+const RECORDS_KEY_CLASSIC = 'marching-orders:records:classic';
+
+function recordsKey(classic) {
+  return classic ? RECORDS_KEY_CLASSIC : RECORDS_KEY_SIGNATURE;
+}
+
+function loadRecords(classic) {
+  try {
+    const raw = localStorage.getItem(recordsKey(classic));
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLevelRecord(classic, levelKey, timeSec) {
+  const records = loadRecords(classic);
+  const prev = typeof records[levelKey] === 'number' ? records[levelKey] : null;
+  const isNewBest = prev === null || timeSec < prev;
+  const bestTime = isNewBest ? timeSec : prev;
+  if (isNewBest) {
+    records[levelKey] = bestTime;
+    try {
+      localStorage.setItem(recordsKey(classic), JSON.stringify(records));
+    } catch {
+      /* ignore storage quota errors */
+    }
+  }
+  return { bestTime, isNewBest };
+}
+
+function formatRecordSummary(classic) {
+  const records = loadRecords(classic);
+  const keys = Object.keys(records);
+  if (!keys.length) return '';
+  const best = Math.min(...keys.map((k) => records[k]).filter((v) => Number.isFinite(v)));
+  const m = Math.floor(best / 60);
+  const s = Math.floor(best % 60);
+  const formatted = `${m}:${s.toString().padStart(2, '0')}`;
+  return `${classic ? 'Classic 2D' : 'Signature 3D'} best: ${keys.length} level${keys.length === 1 ? '' : 's'} cleared · fastest ${formatted}`;
+}
 
 /** Player palette: crates, then signs — hotkeys along the number row (1..9, 0, -, =) in that order. */
 const HOTKEYS = '1234567890-=[';
@@ -45,7 +90,12 @@ const DEFAULT_HINT =
   `Pick a crate or a sign (${HOTKEY_RANGE}, or ▾ for the whole list), then click the map — even through a crowd. ` +
   'Q / mouse wheel rotate the sign you are about to plant (its ghost shows where troops will go); ' +
   'right-click or shift-click a placed sign to pick it up, or a troop with a builder kit to start / pause its staircase. ' +
-  'V resets the view, M opens the menu.';
+  'V resets the view, M opens the menu, ? shows controls.';
+
+const CLASSIC_HINT =
+  'Classic 2D Pathing: pick Blocker or Arrow sign, then click the floor to steer the column. ' +
+  'Q / mouse wheel flips the Arrow east/west; right-click or shift-click picks up a sign. ' +
+  'Space pauses, V resets the view, M opens the menu, ? shows controls.';
 
 /**
  * Startup options from the page URL:
@@ -85,17 +135,29 @@ const urlSettings = createUrlSettings({
       parse: (raw) => raw === '' || raw === '1' || raw === 'true',
       serialize: (v) => (v ? '1' : null),
     },
+    classic: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
   },
 });
 
 function readStartupOptions() {
   const query = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const classicAlias = query.get('mode') === 'classic';
+  const autostart =
+    query.get('autostart') === '1' ||
+    query.get('autostart') === 'true' ||
+    query.has('room');
   return {
     levelUrl: query.get('level'),
     levelData: hash.get('level'),
     campaign: query.get('campaign') ?? hash.get('campaign'),
     edit: query.has('edit') || hash.has('edit'),
+    classicAlias,
+    autostart,
   };
 }
 
@@ -113,6 +175,8 @@ class Game {
       onCycleSpeed: () => this.cycleSpeed(),
       onOpenEditor: () => this.openEditor(),
       onToggleMenu: (open) => this.toggleMenu(open),
+      onToggleHelp: (open) => this.toggleHelp(open),
+      onSetClassicMode: (on) => this.setClassicMode(on),
       onResetView: () => this.renderer.resetView(),
       onStartCampaign: () => this.startCampaign(),
       onNextLevel: () => this.playNextCampaignLevel(),
@@ -152,13 +216,125 @@ class Game {
     this.signDir = 0; // facing given to the next sign placed (DIRS index)
     this.menuOpen = false;
     this.pausedBeforeMenu = false; // pause state the menu restores when it closes
+    this.helpOpen = false;
+    this.pausedBeforeHelp = false;
+    this.welcomeOpen = false;
+    this.classicMode = false;
+
+    this.welcomeEl = document.getElementById('welcome-overlay');
+    this.welcomeDescEl = document.getElementById('welcome-desc');
+    this.welcomeRecordEl = document.getElementById('welcome-record');
+    this.welcomeSigBtn = document.getElementById('mode-signature');
+    this.welcomeClassicBtn = document.getElementById('mode-classic');
+    this.welcomePlayBtn = document.getElementById('welcome-play');
+    this.welcomeCampaignBtn = document.getElementById('welcome-campaign');
+    this.welcomeHelpBtn = document.getElementById('welcome-help');
+    this.bindWelcome();
+
+    document.addEventListener('visibilitychange', () => {
+      if (
+        document.hidden &&
+        this.mode === MODE.PLAY &&
+        this.sim &&
+        !this.paused &&
+        !this.ended &&
+        !this.welcomeOpen &&
+        !this.menuOpen &&
+        !this.helpOpen
+      ) {
+        this.setPaused(true);
+        this.hud.showToast('Paused while tab was hidden. Press Space to resume.', 3500);
+      }
+    });
 
     this.hud.setHint(DEFAULT_HINT);
+  }
+
+  bindWelcome() {
+    if (!this.welcomeEl) return;
+    this.welcomeSigBtn?.addEventListener('click', () => this.selectWelcomeMode(false));
+    this.welcomeClassicBtn?.addEventListener('click', () => this.selectWelcomeMode(true));
+    this.welcomePlayBtn?.addEventListener('click', () => this.dismissWelcome());
+    this.welcomeCampaignBtn?.addEventListener('click', () => {
+      this.dismissWelcome({ start: false });
+      this.startCampaign(0);
+    });
+    this.welcomeHelpBtn?.addEventListener('click', () => this.toggleHelp(true));
+  }
+
+  selectWelcomeMode(classic) {
+    this.classicMode = !!classic;
+    this.hud.setClassicMode(this.classicMode);
+    urlSettings.write({ classic: this.classicMode });
+    this.syncWelcomeUi();
+    // Preview the matching mode's opening level behind the welcome overlay.
+    if (this.classicMode) {
+      this.level = buildClassicLevel(0);
+      this.reset();
+      this.setPaused(true);
+    } else {
+      loadLevel(DEFAULT_LEVEL_URL)
+        .then((lvl) => {
+          if (this.classicMode) return;
+          this.level = lvl;
+          this.reset();
+          if (this.welcomeOpen) this.setPaused(true);
+        })
+        .catch(() => {});
+    }
+  }
+
+  syncWelcomeUi() {
+    if (!this.welcomeEl) return;
+    const classic = this.classicMode;
+    this.welcomeSigBtn?.classList.toggle('active', !classic);
+    this.welcomeSigBtn?.setAttribute('aria-pressed', classic ? 'false' : 'true');
+    this.welcomeClassicBtn?.classList.toggle('active', classic);
+    this.welcomeClassicBtn?.setAttribute('aria-pressed', classic ? 'true' : 'false');
+    if (this.welcomeDescEl) {
+      this.welcomeDescEl.textContent = classic
+        ? 'Classic 2D Pathing: single-plane side-view puzzles using core Blocker and Arrow signposts — no 3D depth or gear crates.'
+        : 'Steer your marching column across 3D voxel fortifications using directional signs, blockers, and tactical equipment crates.';
+    }
+    if (this.welcomeCampaignBtn) {
+      this.welcomeCampaignBtn.textContent = classic ? 'Classic Levels (5)' : 'Campaign (12)';
+    }
+    if (this.welcomeRecordEl) {
+      const summary = formatRecordSummary(classic);
+      this.welcomeRecordEl.textContent = summary;
+      this.welcomeRecordEl.classList.toggle('hidden', !summary);
+    }
+  }
+
+  showWelcome() {
+    if (!this.welcomeEl) return;
+    this.welcomeOpen = true;
+    this.syncWelcomeUi();
+    this.welcomeEl.classList.remove('hidden');
+    this.setPaused(true);
+    this.welcomePlayBtn?.focus();
+  }
+
+  dismissWelcome({ start = true } = {}) {
+    if (!this.welcomeOpen) return;
+    this.welcomeOpen = false;
+    this.welcomeEl?.classList.add('hidden');
+    if (start) this.setPaused(false);
+  }
+
+  activeHint() {
+    return this.classicMode ? CLASSIC_HINT : DEFAULT_HINT;
   }
 
   async start() {
     const opts = readStartupOptions();
     const settings = urlSettings.read();
+    this.classicMode = Boolean(settings.classic || opts.classicAlias);
+    this.hud.setClassicMode(this.classicMode);
+    if (opts.classicAlias && !settings.classic) {
+      urlSettings.write({ classic: true });
+    }
+
     const speedIdx = SPEEDS.indexOf(settings.speed);
     if (speedIdx > 0) {
       this.speedIndex = speedIdx;
@@ -177,19 +353,30 @@ class Game {
       else if (opts.levelUrl) level = await loadLevel(new URL(opts.levelUrl, location.href));
       else if (opts.campaign !== null) {
         const n = Number(opts.campaign);
-        if (!Number.isInteger(n) || n < 1 || n > CAMPAIGN_LENGTH) {
-          throw new Error(`campaign must be a number between 1 and ${CAMPAIGN_LENGTH}`);
+        const maxLen = this.classicMode ? CLASSIC_LEVEL_COUNT : CAMPAIGN_LENGTH;
+        if (!Number.isInteger(n) || n < 1 || n > maxLen) {
+          throw new Error(`campaign must be a number between 1 and ${maxLen}`);
         }
-        level = buildCampaignLevel(n - 1);
+        level = this.classicMode ? buildClassicLevel(n - 1) : buildCampaignLevel(n - 1);
+      } else if (this.classicMode) {
+        level = buildClassicLevel(0);
       }
     } catch (err) {
       console.error(err);
-      warning = `Could not load the requested level: ${err.message}. Loaded the tutorial instead.`;
+      warning = `Could not load the requested level: ${err.message}. Loaded the default level instead.`;
     }
-    this.level = level || (await loadLevel(DEFAULT_LEVEL_URL));
+    this.level = level || (this.classicMode ? buildClassicLevel(0) : await loadLevel(DEFAULT_LEVEL_URL));
+
+    const bypassWelcome =
+      opts.edit ||
+      opts.autostart ||
+      Boolean(opts.levelUrl || opts.levelData || opts.campaign !== null);
 
     if (opts.edit) this.openEditor({ syncUrl: false });
-    else this.reset();
+    else {
+      this.reset();
+      if (!bypassWelcome) this.showWelcome();
+    }
     if (warning) this.notify(warning, 8000);
     requestAnimationFrame((t) => this.loop(t));
   }
@@ -210,33 +397,52 @@ class Game {
     this.signDir = this.sim.spawn.dir;
     this.hud.hideEnd();
     this.hud.setPaused(false);
-    this.hud.showToast(this.level.description || `Level: ${this.level.name}`, 6000);
+    this.hud.setHint(this.activeHint());
+    if (!this.welcomeOpen) {
+      this.hud.showToast(this.level.description || `Level: ${this.level.name}`, 6000);
+    }
   }
 
   // ---- modes ----------------------------------------------------------------------
+
+  /** Switch between Signature 3D and Classic 2D Pathing modes. */
+  async setClassicMode(on) {
+    const next = !!on;
+    if (next === this.classicMode && this.mode === MODE.PLAY) return;
+    this.classicMode = next;
+    this.hud.setClassicMode(this.classicMode);
+    this.selectTool(null);
+    urlSettings.write({ classic: this.classicMode, campaign: null, level: null, edit: false });
+    const level = this.classicMode ? buildClassicLevel(0) : await loadLevel(DEFAULT_LEVEL_URL);
+    this.playLevel(level, { keepCamera: false, syncUrl: false });
+  }
 
   /** Play any (validated) level object — used by the designer's Play button. */
   playLevel(level, { keepCamera = false, syncUrl = true } = {}) {
     this.level = level;
     this.mode = MODE.PLAY;
+    this.dismissWelcome({ start: false });
     this.toggleMenu(false);
+    this.toggleHelp(false);
     this.editor.close();
     this.hud.setVisible(true);
-    this.hud.setHint(DEFAULT_HINT);
+    this.hud.setHint(this.activeHint());
     this.reset({ keepCamera });
     if (syncUrl) {
-      const c = level && level.campaign;
+      const c = (level && level.classic) || (level && level.campaign);
       if (c && Number.isInteger(c.index)) {
-        urlSettings.write({ campaign: c.index + 1, level: null, edit: false });
+        urlSettings.write({ campaign: c.index + 1, level: null, edit: false, classic: this.classicMode });
       } else {
-        urlSettings.write({ campaign: null, edit: false });
+        urlSettings.write({ campaign: null, edit: false, classic: this.classicMode });
       }
     }
   }
 
   openEditor({ syncUrl = true } = {}) {
     if (this.mode === MODE.EDIT) return;
+    this.dismissWelcome({ start: false });
     this.toggleMenu(false);
+    this.toggleHelp(false);
     this.mode = MODE.EDIT;
     this.selectTool(null);
     this.renderer.setCursor(null);
@@ -245,20 +451,29 @@ class Game {
     this.editor.open(this.level, { keepCamera: !!this.sim });
     if (syncUrl) urlSettings.write({ edit: true });
   }
-  /** Index of the campaign level after the current one, or null when this is not a campaign level / it is the last. */
+  /** Index of the next level in the current progression (Classic 2D or Signature Campaign), or null. */
   get nextCampaignIndex() {
+    if (this.classicMode && this.level && this.level.classic) {
+      const cl = this.level.classic;
+      return cl.index + 1 < CLASSIC_LEVEL_COUNT ? cl.index + 1 : null;
+    }
     const c = this.level && this.level.campaign;
     if (!c || !Number.isInteger(c.index)) return null;
     return c.index + 1 < CAMPAIGN_LENGTH ? c.index + 1 : null;
   }
-  /** Play a level of the generated standard progression (0-based). */
+  /** Play a level of the active progression (Classic 2D or Signature Campaign, 0-based). */
   startCampaign(index = 0) {
-    this.playLevel(buildCampaignLevel(index));
+    this.playLevel(this.classicMode ? buildClassicLevel(index) : buildCampaignLevel(index));
   }
   playNextCampaignLevel() {
     const next = this.nextCampaignIndex;
     if (next === null) {
-      this.hud.showToast('That was the last campaign level — the tower is yours!', 3000);
+      this.hud.showToast(
+        this.classicMode
+          ? 'All 5 Classic 2D levels cleared — well marched!'
+          : 'That was the last campaign level — the tower is yours!',
+        3000
+      );
       return;
     }
     this.startCampaign(next);
@@ -300,7 +515,19 @@ class Game {
     if (sim.status !== GAME_STATUS.PLAYING && !this.ended) {
       this.ended = true;
       this.selectTool(null);
-      this.hud.showEnd(sim.status, sim, { hasNext: this.nextCampaignIndex !== null });
+      let bestTime = null;
+      let isNewBest = false;
+      if (sim.status === GAME_STATUS.WON) {
+        const key = this.level?.name || 'level';
+        const rec = saveLevelRecord(this.classicMode, key, sim.time);
+        bestTime = rec.bestTime;
+        isNewBest = rec.isNewBest;
+      }
+      this.hud.showEnd(sim.status, sim, {
+        hasNext: this.nextCampaignIndex !== null,
+        bestTime,
+        isNewBest,
+      });
     }
   }
 
@@ -312,9 +539,13 @@ class Game {
     if (this.mode === MODE.PLAY) this.onHover(this.hover);
   }
 
-  /** Rotate the facing given to the next sign: clockwise for positive steps. */
+  /** Rotate the facing given to the next sign: clockwise for positive steps (flips E/W in 2D Classic). */
   rotateSignDir(steps = 1) {
-    this.signDir = steps < 0 ? turnLeft(this.signDir) : turnRight(this.signDir);
+    if (this.world && this.world.d === 1) {
+      this.signDir = turnAround(this.signDir);
+    } else {
+      this.signDir = steps < 0 ? turnLeft(this.signDir) : turnRight(this.signDir);
+    }
     this.hud.showToast(`Next sign faces ${DIR_LABELS[this.signDir]}.`, 1200);
     this.onHover(this.hover);
   }
@@ -383,7 +614,7 @@ class Game {
     const sim = this.sim;
     if (!hit || !sim || sim.status !== GAME_STATUS.PLAYING) {
       this.renderer.setCursor(null);
-      this.hud.setHint(DEFAULT_HINT);
+      this.hud.setHint(this.activeHint());
       return;
     }
     const sign = this.signFromHit(hit);
@@ -407,7 +638,7 @@ class Game {
         );
       } else {
         this.renderer.setCursor(null);
-        this.hud.setHint(DEFAULT_HINT);
+        this.hud.setHint(this.activeHint());
       }
       return;
     }
@@ -465,7 +696,7 @@ class Game {
       this.editor.onClick(hit, e);
       return;
     }
-    if (this.menuOpen) return;
+    if (this.menuOpen || this.helpOpen || this.welcomeOpen) return;
     const sim = this.sim;
     if (!hit || !sim || sim.status !== GAME_STATUS.PLAYING) return;
     if (e && e.shiftKey) {
@@ -489,7 +720,10 @@ class Game {
       if (sign) {
         if (sign.team !== TEAM.PLAYER)
           this.hud.showToast('That is an enemy sign — it belongs to the level.', 2000);
-        else if (sign.kind === this.tool.key && sign.def.directional) sim.rotateSign(sign, 1);
+        else if (sign.kind === this.tool.key && sign.def.directional) {
+          if (this.world && this.world.d === 1) sign.dir = turnAround(sign.dir);
+          else sim.rotateSign(sign, 1);
+        }
         else
           this.hud.showToast(
             `There is already a ${sign.def.label} here — right-click or shift-click to pick it up.`,
@@ -511,7 +745,7 @@ class Game {
       this.editor.onRightClick(hit);
       return;
     }
-    if (this.menuOpen) return;
+    if (this.menuOpen || this.helpOpen || this.welcomeOpen) return;
     if (!this.toggleRoleFromHit(hit)) this.pickUpSign(hit);
   }
   /**
@@ -542,7 +776,8 @@ class Game {
     const sign = this.ownSignFromHit(hit);
     if (sign && sign.def.directional && (!this.tool || this.tool.kind === 'sign')) {
       if (steps) {
-        sim.rotateSign(sign, steps);
+        if (this.world && this.world.d === 1) sign.dir = turnAround(sign.dir);
+        else sim.rotateSign(sign, steps);
         this.onHover(hit);
       }
       return true;
@@ -580,6 +815,26 @@ class Game {
       if (e.code === 'KeyV') this.renderer.resetView();
       return;
     }
+    if (e.key === '?') {
+      e.preventDefault();
+      this.toggleHelp(!this.helpOpen);
+      return;
+    }
+    if (this.helpOpen) {
+      if (e.code === 'Escape') this.toggleHelp(false);
+      return;
+    }
+    if (this.welcomeOpen) {
+      if (e.code === 'Escape') {
+        this.dismissWelcome();
+      } else if (e.code === 'Enter' || e.code === 'Space') {
+        if (document.activeElement === this.welcomeEl || document.activeElement === document.body) {
+          e.preventDefault();
+          this.dismissWelcome();
+        }
+      }
+      return;
+    }
     if (this.menuOpen) {
       // While the menu is up only its own shortcuts answer.
       switch (e.code) {
@@ -606,12 +861,17 @@ class Game {
     }
     const tool = TOOLS.find((t) => t.hotkey && t.hotkey === e.key);
     if (tool) {
+      if (this.classicMode && (tool.kind !== 'sign' || (tool.key !== 'blocker' && tool.key !== 'arrow'))) {
+        return;
+      }
       this.selectTool(this.tool && this.tool.id === tool.id ? null : tool.id);
       return;
     }
     switch (e.code) {
       case 'Escape':
-        this.selectTool(null);
+        if (this.hud.hasOpenPopout()) this.hud.closePopouts();
+        else if (this.tool) this.selectTool(null);
+        else this.togglePause();
         break;
       case 'Space':
         e.preventDefault();
@@ -646,7 +906,8 @@ class Game {
         // Rotate the sign under the cursor when there is one, else the next sign's facing.
         const sign = this.ownSignFromHit(this.hover);
         if (this.sim && sign && sign.def.directional && (!this.tool || this.tool.kind === 'sign')) {
-          this.sim.rotateSign(sign, 1);
+          if (this.world && this.world.d === 1) sign.dir = turnAround(sign.dir);
+          else this.sim.rotateSign(sign, 1);
           this.onHover(this.hover);
         } else {
           this.rotateSignDir(1);
@@ -681,6 +942,24 @@ class Game {
       this.setPaused(this.pausedBeforeMenu);
     }
     this.hud.setMenuOpen(open);
+  }
+
+  /** Help / Shortcuts modal also pauses active gameplay while open. */
+  toggleHelp(open = !this.helpOpen) {
+    if (open === this.helpOpen) {
+      this.hud.setHelpOpen(open);
+      return;
+    }
+    this.helpOpen = open;
+    if (!this.welcomeOpen && !this.menuOpen) {
+      if (open) {
+        this.pausedBeforeHelp = this.paused;
+        this.setPaused(true);
+      } else {
+        this.setPaused(this.pausedBeforeHelp);
+      }
+    }
+    this.hud.setHelpOpen(open);
   }
 
   cycleSpeed() {

@@ -1,0 +1,320 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load npm/gsap@3.14.2/dist/gsap.min.js: net::ERR_INTERNET_DISCONNECTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "64.2",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+      },
+      {
+        "code": "page_error",
+        "severity": "error",
+        "message": "Cannot read properties of undefined (reading 'timeline')",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "64.2",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 64.2,
+    "samples": [
+      3.567,
+      10.7,
+      17.833,
+      24.967,
+      32.1,
+      39.233,
+      46.367,
+      53.5,
+      60.633
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 4,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.567,
+      17.833,
+      32.1,
+      46.367,
+      60.633
+    ],
+    "checked": 3,
+    "passed": 3
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.12 s (0.00–3.12 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "seconds": 3.123,
+        "floorSeconds": 3,
+        "until": 3.123
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"01 · Marching Orders\" renders at 26 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · Marching Orders",
+        "selector": "#banner-1 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-1.html",
+        "bbox": {
+          "x": 150,
+          "y": 871,
+          "width": 359.67,
+          "height": 31
+        },
+        "time": 3.372,
+        "times": [
+          3.372
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.998,
+        "elements": [
+          {
+            "selector": "#banner-1 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "01 · Marching Orders",
+            "fontPx": 26,
+            "time": 3.372,
+            "seconds": 2.998
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"02 · Marching Orders\" renders at 26 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "02 · Marching Orders",
+        "selector": "#banner-2 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-2.html",
+        "bbox": {
+          "x": 150,
+          "y": 871,
+          "width": 364.84,
+          "height": 31
+        },
+        "time": 13.614,
+        "times": [
+          13.614
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.998,
+        "elements": [
+          {
+            "selector": "#banner-2 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "02 · Marching Orders",
+            "fontPx": 26,
+            "time": 13.614,
+            "seconds": 2.998
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"03 · Marching Orders\" renders at 26 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "03 · Marching Orders",
+        "selector": "#banner-3 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-3.html",
+        "bbox": {
+          "x": 150,
+          "y": 871,
+          "width": 365.25,
+          "height": 31
+        },
+        "time": 22.857,
+        "times": [
+          22.857
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.998,
+        "elements": [
+          {
+            "selector": "#banner-3 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "03 · Marching Orders",
+            "fontPx": 26,
+            "time": 22.857,
+            "seconds": 2.998
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"04 · Marching Orders\" renders at 26 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "04 · Marching Orders",
+        "selector": "#banner-4 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-4.html",
+        "bbox": {
+          "x": 150,
+          "y": 871,
+          "width": 366.05,
+          "height": 31
+        },
+        "time": 32.6,
+        "times": [
+          32.6
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.997,
+        "elements": [
+          {
+            "selector": "#banner-4 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "04 · Marching Orders",
+            "fontPx": 26,
+            "time": 32.6,
+            "seconds": 2.997
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"05 · Marching Orders\" renders at 26 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "05 · Marching Orders",
+        "selector": "#banner-5 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-5.html",
+        "bbox": {
+          "x": 150,
+          "y": 871,
+          "width": 364.64,
+          "height": 31
+        },
+        "time": 49.836,
+        "times": [
+          49.836
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.998,
+        "elements": [
+          {
+            "selector": "#banner-5 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "05 · Marching Orders",
+            "fontPx": 26,
+            "time": 49.836,
+            "seconds": 2.998
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 514
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

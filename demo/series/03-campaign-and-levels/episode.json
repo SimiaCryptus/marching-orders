@@ -3,7 +3,7 @@
   "slug": "03-campaign-and-levels",
   "title": "Episode 3 — Campaign Progression & Custom Levels",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:19:44.233Z",
+  "generatedAt": "2026-12-10T19:54:10.308Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 58,
+    "durationSec": 58.68,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json."
         }
       ],
-      "durationMs": 57572
+      "durationMs": 58275
     }
   ]
 }

@@ -70,12 +70,18 @@ export class Hud {
     this.entries = new Map(); // tool id -> { btn, count, tool, group } (popout row)
     this.groups = []; // one slot per tool kind
     this.selected = null;
+    this.classicMode = false;
     root.innerHTML = '';
 
     // Stats
     this.top = el('div', 'panel', 'hud-top');
-    this.title = el('h1');
-    this.top.append(this.title);
+    const titleRow = el('div', 'hud-title-row');
+    this.title = el('div', 'hud-level-title');
+    this.classicBadge = el('span', 'classic-badge hidden', 'hud-classic-badge');
+    this.classicBadge.textContent = 'CLASSIC';
+    this.classicBadge.title = 'Classic 2D Pathing mode (single-plane, core signs only)';
+    titleRow.append(this.title, this.classicBadge);
+    this.top.append(titleRow);
     this.stats = {};
     for (const [key, label] of [
       ['pool', 'Reinforcements'],
@@ -102,8 +108,18 @@ export class Hud {
     this.isoBtn = button('Isometric [I]', handlers.onToggleIso);
     this.viewBtn = button('Reset view [V]', handlers.onResetView);
     this.menuBtn = button('Menu [M]', () => handlers.onToggleMenu?.(true));
-    this.menuBtn.title = 'Restart, campaign and the level designer (pauses the assault)';
-    this.controls.append(this.pauseBtn, this.speedBtn, this.isoBtn, this.viewBtn, this.menuBtn);
+    this.menuBtn.title = 'Restart, mode, campaign and the level designer (pauses the assault)';
+    this.helpBtn = button('?', () => handlers.onToggleHelp?.(true));
+    this.helpBtn.title = 'Controls & shortcuts [?]';
+    this.helpBtn.setAttribute('aria-label', 'Controls and shortcuts');
+    this.controls.append(
+      this.pauseBtn,
+      this.speedBtn,
+      this.isoBtn,
+      this.viewBtn,
+      this.menuBtn,
+      this.helpBtn
+    );
     root.append(this.controls);
 
     // Palette: one slot per kind, showing the selected tool of that kind.
@@ -146,6 +162,33 @@ export class Hud {
       })
     );
     menuCard.append(menuTitle, menuText, menuRow);
+
+    // Mode switcher inside Pause Menu (Signature 3D vs Classic 2D)
+    const modeSection = el('div', 'menu-mode-section');
+    const modeLabel = el('div', 'theme-picker-label');
+    modeLabel.textContent = 'Game Mode';
+    const modeGrid = el('div', 'mode-selector');
+    this.menuSigBtn = el('button', 'mode-btn active');
+    this.menuSigBtn.type = 'button';
+    this.menuSigBtn.innerHTML =
+      '<span class="mode-name">Signature 3D</span><span class="mode-sub">3D voxel siege &amp; gear crates</span>';
+    this.menuSigBtn.addEventListener('click', () => {
+      close();
+      handlers.onSetClassicMode?.(false);
+    });
+    this.menuClassicBtn = el('button', 'mode-btn');
+    this.menuClassicBtn.type = 'button';
+    this.menuClassicBtn.dataset.classicMode = 'true';
+    this.menuClassicBtn.innerHTML =
+      '<span class="mode-name">Classic 2D</span><span class="mode-sub">Single-plane 2D pathing &amp; signs</span>';
+    this.menuClassicBtn.addEventListener('click', () => {
+      close();
+      handlers.onSetClassicMode?.(true);
+    });
+    modeGrid.append(this.menuSigBtn, this.menuClassicBtn);
+    modeSection.append(modeLabel, modeGrid);
+    menuCard.append(modeSection);
+
     this.themeChips = new Map();
     if (Array.isArray(handlers.themes) && handlers.themes.length) {
       const picker = el('div', 'theme-picker');
@@ -190,6 +233,46 @@ export class Hud {
     card.append(this.overlayTitle, this.overlayText, buttons);
     this.overlay.append(card);
     root.append(this.overlay);
+
+    // Help / Shortcuts modal
+    this.helpModal = el('div', 'hidden', 'hud-help');
+    this.helpModal.setAttribute('role', 'dialog');
+    this.helpModal.setAttribute('aria-modal', 'true');
+    this.helpModal.setAttribute('aria-labelledby', 'hud-help-title');
+    const helpCard = el('div', 'card');
+    const helpTitle = el('h2', '', 'hud-help-title');
+    helpTitle.textContent = 'Controls & Shortcuts';
+    const helpIntro = el('p');
+    helpIntro.textContent =
+      'Guide your column to the golden vault. In Classic 2D mode, use Blocker and Arrow signs on a single-plane side view.';
+    const helpList = el('div', 'help-list');
+    const shortcuts = [
+      ['Click / Tap', 'Place selected sign or crate on floor'],
+      ['Right-click / Shift+Click', 'Pick up placed sign or pause builder'],
+      ['Q / Wheel', 'Rotate directional sign (facing)'],
+      ['1–9, 0, -, =', 'Select crate or sign tool'],
+      ['Space', 'Pause / resume simulation'],
+      ['F', 'Cycle simulation speed (1× / 2× / 4×)'],
+      ['I / V', 'Toggle isometric / reset camera view'],
+      ['M / ?', 'Open pause menu / controls help'],
+      ['R / C / E', 'Restart / Campaign / Level Designer'],
+      ['Esc', 'Close modal, deselect tool, or pause'],
+    ];
+    for (const [k, desc] of shortcuts) {
+      const kbd = el('kbd');
+      kbd.textContent = k;
+      const span = el('span');
+      span.textContent = desc;
+      helpList.append(kbd, span);
+    }
+    const helpRow = el('div', 'row');
+    helpRow.append(button('Close [Esc]', () => handlers.onToggleHelp?.(false), 'btn primary'));
+    helpCard.append(helpTitle, helpIntro, helpList, helpRow);
+    this.helpModal.append(helpCard);
+    this.helpModal.addEventListener('click', (e) => {
+      if (e.target === this.helpModal) handlers.onToggleHelp?.(false);
+    });
+    root.append(this.helpModal);
   }
 
   // ---- tool slots ----------------------------------------------------------------
@@ -207,7 +290,7 @@ export class Hud {
     more.textContent = '▾';
     more.title = `All ${kind}s`;
     const popout = el('div', 'panel tool-popout');
-    const group = { kind, tools, current: tools[0], btn, swatch, name, count, popout };
+    const group = { kind, row, tools, current: tools[0], btn, swatch, name, count, popout };
 
     btn.addEventListener('click', () => this.handlers.onSelectTool(group.current.id));
     more.addEventListener('click', () => this.togglePopout(group));
@@ -256,6 +339,41 @@ export class Hud {
 
   closePopouts() {
     for (const g of this.groups) g.popout.classList.remove('open');
+  }
+
+  hasOpenPopout() {
+    return this.groups.some((g) => g.popout.classList.contains('open'));
+  }
+
+  setClassicMode(on) {
+    this.classicMode = !!on;
+    this.classicBadge.classList.toggle('hidden', !this.classicMode);
+    if (this.menuSigBtn && this.menuClassicBtn) {
+      this.menuSigBtn.classList.toggle('active', !this.classicMode);
+      this.menuSigBtn.setAttribute('aria-pressed', this.classicMode ? 'false' : 'true');
+      this.menuClassicBtn.classList.toggle('active', this.classicMode);
+      this.menuClassicBtn.setAttribute('aria-pressed', this.classicMode ? 'true' : 'false');
+    }
+    const classicSigns = new Set(['blocker', 'arrow']);
+    for (const g of this.groups) {
+      if (g.kind === 'crate') {
+        g.row.classList.toggle('hidden', this.classicMode);
+      } else if (g.kind === 'sign') {
+        for (const t of g.tools) {
+          const entry = this.entries.get(t.id);
+          if (entry) entry.btn.classList.toggle('hidden', this.classicMode && !classicSigns.has(t.key));
+        }
+        if (this.classicMode && !classicSigns.has(g.current.key)) {
+          const fallback = g.tools.find((t) => classicSigns.has(t.key));
+          if (fallback) g.current = fallback;
+        }
+      }
+    }
+  }
+
+  setHelpOpen(on) {
+    this.helpModal.classList.toggle('hidden', !on);
+    if (on) this.closePopouts();
   }
 
   setTool(id) {
@@ -344,12 +462,16 @@ export class Hud {
     }
   }
 
-  /** End-of-level card; `hasNext` shows the "Next level" button of the campaign progression. */
-  showEnd(status, sim, { hasNext = false } = {}) {
+  /** End-of-level card; `hasNext` shows the "Next level" button of the campaign/classic progression. */
+  showEnd(status, sim, { hasNext = false, bestTime = null, isNewBest = false } = {}) {
     const won = status === 'won';
     this.closePopouts();
     this.overlayTitle.textContent = won ? 'Objective Secured' : 'Assault Failed';
-    this.overlayText.textContent = `${won ? '' : `${sim.loseReason}. `}Saved ${sim.saved}/${sim.objective.required} · Lost ${sim.lost} · Time ${formatTime(sim.time)}`;
+    const bestPart =
+      bestTime !== null
+        ? ` · Best ${formatTime(bestTime)}${isNewBest ? ' (New Best!)' : ''}`
+        : '';
+    this.overlayText.textContent = `${won ? '' : `${sim.loseReason}. `}Saved ${sim.saved}/${sim.objective.required} · Lost ${sim.lost} · Time ${formatTime(sim.time)}${bestPart}`;
     this.nextBtn.classList.toggle('hidden', !(won && hasNext));
     this.overlay.classList.remove('hidden');
   }

@@ -194,8 +194,20 @@ export class Renderer {
     this.gl.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(this.gl.domElement);
 
+    this.reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      mq.addEventListener?.('change', (ev) => {
+        this.reducedMotion = ev.matches;
+        if (this.controls) this.controls.enableDamping = !this.reducedMotion;
+      });
+    }
+
     this.controls = new OrbitControls(this.camera, this.gl.domElement);
-    this.controls.enableDamping = true;
+    this.controls.enableDamping = !this.reducedMotion;
     this.controls.dampingFactor = 0.1;
     this.controls.maxPolarAngle = Math.PI * 0.49; // never dip below the diorama
     this.controls.minDistance = 6;
@@ -341,8 +353,16 @@ export class Renderer {
     const cx = world.w / 2,
       cy = world.h / 3,
       cz = world.d / 2;
-    this.controls.target.set(cx, cy, cz);
-    this.camera.position.set(cx - world.w * 0.2, world.h * 1.4 + 8, cz + world.d * 1.7);
+    if (world.d === 1) {
+      // Single-plane Classic 2D Pathing: crisp side-view framing from +z.
+      const cySide = world.h * 0.44;
+      const dist = Math.max(world.w * 0.78, world.h * 1.45, 18);
+      this.controls.target.set(cx, cySide, 0.5);
+      this.camera.position.set(cx, cySide + 1.2, 0.5 + dist);
+    } else {
+      this.controls.target.set(cx, cy, cz);
+      this.camera.position.set(cx - world.w * 0.2, world.h * 1.4 + 8, cz + world.d * 1.7);
+    }
     if (this.isometric) this.applyIsometric();
     this.controls.update();
   }
@@ -732,6 +752,7 @@ export class Renderer {
 
   consumeEvents(events) {
     for (const ev of events) {
+      if (this.reducedMotion && ev.type !== 'tracer') continue;
       switch (ev.type) {
         case 'tracer':
           this.addTracer(ev.from, ev.to, ev.color ?? 0xfff3a0);

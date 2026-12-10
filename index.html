@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Marching Orders</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -121,6 +121,31 @@
     <div id="app"></div>
     <div id="hud"></div>
     <div id="editor" class="hidden"></div>
+    <section id="welcome-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="card welcome-card">
+        <div class="welcome-eyebrow">Voxel Tactical Pathing</div>
+        <h1 id="welcome-title">Marching Orders</h1>
+        <p id="welcome-desc">
+          Steer your marching column across voxel fortifications using directional signs, blockers, and tactical equipment crates.
+        </p>
+        <div class="mode-selector" role="group" aria-label="Game Mode">
+          <button type="button" class="mode-btn active" id="mode-signature" data-mode="signature" aria-pressed="true">
+            <span class="mode-name">Signature 3D</span>
+            <span class="mode-sub">3D voxel siege, crates &amp; guards</span>
+          </button>
+          <button type="button" class="mode-btn" id="mode-classic" data-mode="classic" data-classic-mode="true" aria-pressed="false">
+            <span class="mode-name">Classic 2D</span>
+            <span class="mode-sub">Single-plane 2D pathing &amp; signs</span>
+          </button>
+        </div>
+        <div id="welcome-record" class="welcome-record hidden"></div>
+        <div class="row welcome-actions">
+          <button type="button" class="btn primary" id="welcome-play">Play</button>
+          <button type="button" class="btn" id="welcome-campaign">Campaign</button>
+          <button type="button" class="btn" id="welcome-help">Controls [?]</button>
+        </div>
+      </div>
+    </section>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

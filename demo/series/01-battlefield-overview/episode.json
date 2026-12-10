@@ -3,7 +3,7 @@
   "slug": "01-battlefield-overview",
   "title": "Episode 1 — Battlefield Overview & Camera",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:17:29.928Z",
+  "generatedAt": "2026-12-10T19:51:55.373Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 65.2,
+    "durationSec": 64.64,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Simulation paused at 4× speed setting while planning placements."
         }
       ],
-      "durationMs": 64868
+      "durationMs": 64327
     }
   ]
 }

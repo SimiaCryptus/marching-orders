@@ -3,8 +3,8 @@
   "slug": "02-steering-and-crates",
   "title": "Episode 2 — Equipment Crates & Directional Signs",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:18:39.896Z",
-  "clockOriginEpochMs": 1796743050037,
+  "generatedAt": "2026-12-10T19:53:05.354Z",
+  "clockOriginEpochMs": 1796932315478,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 63280,
-    "rawVideoDurationMs": 62760
+    "durationMs": 63520,
+    "rawVideoDurationMs": 63000
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2517,
-      "durationMs": 2515,
+      "startMs": 1,
+      "endMs": 2490,
+      "durationMs": 2489,
       "label": "Crates & Directional Signs"
     },
     "gameplay": {
-      "startMs": 2517,
-      "endMs": 58891,
-      "durationMs": 56374,
+      "startMs": 2490,
+      "endMs": 59112,
+      "durationMs": 56622,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58891,
-      "endMs": 62851,
-      "durationMs": 3960,
+      "startMs": 59112,
+      "endMs": 63060,
+      "durationMs": 3948,
       "label": "Explore Marching Orders · Voxel Siege"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Equipping crates and steering the column with signs",
         "status": "passed",
         "startMs": 0,
-        "endMs": 62853,
-        "durationMs": 62919
+        "endMs": 63062,
+        "durationMs": 63124
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Crates & Directional Signs",
-      "startMs": 2,
-      "endMs": 2517,
+      "startMs": 1,
+      "endMs": 2490,
       "box": {
-        "x": 165.1,
-        "y": 305.5,
-        "width": 1109.7,
-        "height": 410.9,
-        "normX": 0.1147,
-        "normY": 0.3055,
-        "normWidth": 0.7706,
-        "normHeight": 0.4109
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 2",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2515
+      "durationMs": 2489
     },
     {
       "kind": "click",
       "label": "Pause [Space]",
-      "startMs": 6351,
-      "endMs": 7302,
+      "startMs": 6367,
+      "endMs": 7388,
       "point": {
         "x": 932,
         "y": 39.5,
@@ -104,16 +104,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3909
+        "glideStartMs": 3917
       },
       "id": 2,
-      "durationMs": 951
+      "durationMs": 1021
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 7302,
-      "endMs": 15862,
+      "startMs": 7388,
+      "endMs": 15948,
       "durationMs": 8560,
       "data": {
         "cueIndex": 1,
@@ -126,8 +126,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16361,
-      "endMs": 27161,
+      "startMs": 16456,
+      "endMs": 27256,
       "durationMs": 10800,
       "data": {
         "cueIndex": 2,
@@ -140,8 +140,8 @@
     {
       "kind": "click",
       "label": "▾",
-      "startMs": 18764,
-      "endMs": 19899,
+      "startMs": 18907,
+      "endMs": 20209,
       "point": {
         "x": 699.1,
         "y": 938.5,
@@ -165,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16361
+        "glideStartMs": 16456
       },
       "id": 5,
-      "durationMs": 1135
+      "durationMs": 1302
     },
     {
       "kind": "screenshot",
       "label": "crates-popout",
-      "startMs": 27792,
-      "endMs": 28429,
+      "startMs": 27887,
+      "endMs": 28564,
       "data": {
         "slug": "crates-popout",
         "narrative": "Equipment crate popout listing all tactical kits and remaining budgets.",
@@ -182,13 +182,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 637
+      "durationMs": 677
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 28429,
-      "endMs": 36269,
+      "startMs": 28564,
+      "endMs": 36404,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -201,8 +201,8 @@
     {
       "kind": "click",
       "label": "Pickaxe Crate ×1 [2]",
-      "startMs": 30823,
-      "endMs": 31903,
+      "startMs": 31001,
+      "endMs": 32002,
       "point": {
         "x": 716.9,
         "y": 168,
@@ -226,16 +226,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28429
+        "glideStartMs": 28564
       },
       "id": 8,
-      "durationMs": 1080
+      "durationMs": 1001
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 33027,
-      "endMs": 33840,
+      "startMs": 33170,
+      "endMs": 33967,
       "point": {
         "x": 316.8,
         "y": 670,
@@ -244,16 +244,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32205
+        "glideStartMs": 32297
       },
       "id": 9,
-      "durationMs": 813
+      "durationMs": 797
     },
     {
       "kind": "screenshot",
       "label": "pickaxe-placed",
-      "startMs": 36887,
-      "endMs": 37552,
+      "startMs": 37030,
+      "endMs": 37721,
       "data": {
         "slug": "pickaxe-placed",
         "narrative": "Pickaxe crate selected and dropped in the path of the advancing column.",
@@ -261,13 +261,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 665
+      "durationMs": 691
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37552,
-      "endMs": 47472,
+      "startMs": 37721,
+      "endMs": 47641,
       "durationMs": 9920,
       "data": {
         "cueIndex": 4,
@@ -280,8 +280,8 @@
     {
       "kind": "click",
       "label": "▾",
-      "startMs": 39965,
-      "endMs": 40979,
+      "startMs": 40157,
+      "endMs": 41356,
       "point": {
         "x": 827.6,
         "y": 938.5,
@@ -305,16 +305,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37552
+        "glideStartMs": 37722
       },
       "id": 12,
-      "durationMs": 1014
+      "durationMs": 1199
     },
     {
       "kind": "click",
       "label": "Arrow Sign ×2 [-]",
-      "startMs": 43522,
-      "endMs": 44559,
+      "startMs": 43877,
+      "endMs": 44686,
       "point": {
         "x": 832.6,
         "y": 648,
@@ -338,16 +338,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41093
+        "glideStartMs": 41474
       },
       "id": 13,
-      "durationMs": 1037
+      "durationMs": 809
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 46293,
-      "endMs": 47070,
+      "startMs": 46423,
+      "endMs": 47175,
       "point": {
         "x": 604.8,
         "y": 540,
@@ -356,16 +356,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45426
+        "glideStartMs": 45546
       },
       "id": 14,
-      "durationMs": 777
+      "durationMs": 752
     },
     {
       "kind": "screenshot",
       "label": "arrow-sign-planted",
-      "startMs": 48092,
-      "endMs": 48772,
+      "startMs": 48265,
+      "endMs": 48940,
       "data": {
         "slug": "arrow-sign-planted",
         "narrative": "Rotatable Arrow sign planted on the terrain to steer approaching troops.",
@@ -373,13 +373,13 @@
         "index": 3
       },
       "id": 15,
-      "durationMs": 680
+      "durationMs": 675
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 48772,
-      "endMs": 55732,
+      "startMs": 48940,
+      "endMs": 55900,
       "durationMs": 6960,
       "data": {
         "cueIndex": 5,
@@ -392,8 +392,8 @@
     {
       "kind": "click",
       "label": "Speed 1× [F]",
-      "startMs": 51374,
-      "endMs": 52265,
+      "startMs": 51533,
+      "endMs": 52558,
       "point": {
         "x": 1046,
         "y": 39.5,
@@ -417,16 +417,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48922
+        "glideStartMs": 49090
       },
       "id": 17,
-      "durationMs": 891
+      "durationMs": 1025
     },
     {
       "kind": "click",
       "label": "Resume [Space]",
-      "startMs": 54730,
-      "endMs": 55722,
+      "startMs": 54982,
+      "endMs": 55960,
       "point": {
         "x": 925.3,
         "y": 39.5,
@@ -450,16 +450,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52265
+        "glideStartMs": 52558
       },
       "id": 18,
-      "durationMs": 992
+      "durationMs": 978
     },
     {
       "kind": "screenshot",
       "label": "column-in-motion",
-      "startMs": 58097,
-      "endMs": 58776,
+      "startMs": 58328,
+      "endMs": 58997,
       "data": {
         "slug": "column-in-motion",
         "narrative": "Troops advancing at 2× speed to pick up the crate and follow the planted sign.",
@@ -467,13 +467,13 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 679
+      "durationMs": 669
     },
     {
       "kind": "splash_outro",
       "label": "Explore Marching Orders · Voxel Siege",
-      "startMs": 58891,
-      "endMs": 62851,
+      "startMs": 59112,
+      "endMs": 63060,
       "box": {
         "x": 168.4,
         "y": 230.6,
@@ -501,7 +501,7 @@
         }
       },
       "id": 20,
-      "durationMs": 3960
+      "durationMs": 3948
     }
   ]
 }

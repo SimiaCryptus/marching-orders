@@ -4,11 +4,11 @@
     "category": "game",
     "href": "index.html",
     "readme": "README.md",
-    "video": "/videos/demo_marching_orders.mp4",
+    "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
     "order": 5,
     "section": "games",
     "icon": "MO",
     "launchLabel": "Open Marching Orders",
-    "pitch": "A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory."
+    "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
 }

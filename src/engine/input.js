@@ -54,6 +54,7 @@ export class Input {
       passive: false,
     });
     window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       if (
         t instanceof HTMLInputElement ||

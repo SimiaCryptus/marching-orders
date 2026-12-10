@@ -3,7 +3,7 @@
   "slug": "04-level-designer",
   "title": "Episode 4 — Level Designer, Generators & Sharing",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-08T15:20:46.846Z",
+  "generatedAt": "2026-12-10T19:55:12.278Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 57,
+    "durationSec": 56.8,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -63,7 +63,7 @@
           "alt": "Generated Arena level launched directly into live play from the designer."
         }
       ],
-      "durationMs": 56620
+      "durationMs": 56390
     }
   ]
 }
