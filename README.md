@@ -1,93 +1,87 @@
 # Marching Orders
 
-**A 3D siege you don't fight — you steer.**
+[![CI](https://github.com/Simiacryptus/marching-orders/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/marching-orders/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://simiacryptus.github.io/marching-orders/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/marching-orders/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Steer a relentless column of marching troops through 3D voxel fortresses using directional signs, gear crates, and destructible terrain—without controlling any soldier directly.**
 
-Marching Orders is a 3D puzzle game about guiding a column of alien soldiers
-into a fortified tower. Your troops pour out of a drop pod at a steady pace and
-march forward on their own — stepping over low ledges, turning around at tall
-walls, falling off high drops, and fighting any guard or rival soldier they bump
-into. You never move a single trooper directly.
+![Marching Orders screenshot](demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png)
 
-Instead, you shape the battlefield around them. You plant directional signs to
-bend or split the marching crowd, drop equipment crates for the first passing
-troops to grab, and pull individual soldiers aside for special jobs like
-building stairs. Every small change ripples through the whole column.
+## Play Online
 
-Your goal is to get enough troops past traps, enemy patrols, and tower defenses
-into the marked vault before your reinforcements or the clock run out.
+- **Play this repo (GitHub Pages):** https://simiacryptus.github.io/marching-orders/
+- **Play in the arcade:** https://games.cognotik.com/games/marching-orders/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Most strategy games ask you to click a character and tell it exactly where to
-go. Marching Orders flips that around: your soldiers only know a few simple
-habits, so you win by setting up the rules of the world around them.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-Everything plays out on a chunky, blocky 3D diorama that you can spin, pan, and
-zoom like a tabletop model — and unlike a flat board, the terrain itself can
-change mid-siege. Dirt walls can be tunneled through, bridges and ladders can
-cross gaps, and a handful of well-placed signs can turn a mindless stampede into
-a coordinated assault.
+```bash
+git clone https://github.com/Simiacryptus/marching-orders.git
+cd marching-orders
+./setup
+./serve
+```
 
-## Why it's interesting
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-- **Puzzles about crowds, not individuals.** Instead of micromanaging one hero,
-  you think in terms of flow, timing, and chokepoints. Arrow signs redirect the
-  column, fan signs split it across three lanes (or funnel it back into one),
-  forward signs straighten sideways traffic, and blockers turn troops around.
-- **Gear that transforms passing troops.** Drop crates on the ground and the
-  first soldiers to walk over them grab rifles, pickaxes, ladders, bridges,
-  medics, grenades, armor, or parachutes. Most gear fills a troop's main slot,
-  while armor and parachutes stack on top — letting your column dig through
-  dirt, climb vertical faces, cross trenches, heal on the move, or turn a fatal
-  drop into a soft landing.
-- **A live, destructible 3D battlefield.** Stone blocks hold firm while dirt
-  gives way to pickaxes, mud slows every troop wading through it, spikes punish
-  careless routes, and turrets, sentries, grenadiers, and rival drop pods push
-  back against your advance.
-- **Built-in campaign and level designer.** Play through a twelve-level campaign
-  that steadily ramps up the challenge, or open the level designer to craft your
-  own towers, open arenas, and twisting mazes — then send a friend a single link
-  to see if they can crack your fortress.
+## Fork & Make It Yours
 
-## Who might enjoy this
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-- Players who enjoy clever spatial puzzles where planning and timing matter more
-  than fast reflexes.
-- Anyone who likes watching a few simple rules turn a chaotic crowd into a
-  neatly orchestrated plan.
-- Tinkerers and builders who love crafting custom fortresses, tweaking game
-  rules, and challenging friends with homemade levels.
-- Folks looking for a compact, tactile 3D puzzle game they can open and play in
-  a few minutes.
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/marching-orders/`!
 
-## Playing a game
+### Easy First Tweaks (5-Minute Experiments)
 
-Play right in your browser with no installs or accounts. Orbit, pan, and zoom
-the 3D camera freely, or snap to a crisp angled board view when you want to plan
-your route cleanly.
+- **Change the colors & themes:** Edit `theme.themecad.js` and run `npm run solve:theme` to regenerate `tokens.css` and `themes.js`.
+- **Rebalance troop & gear stats:** Tweak default HP, speed, rifle range, grenade splash, or ladder charges in `src/rules.js`.
+- **Design a custom level:** Edit `src/levels/tutorial-outpost.json` or `levels/trenches.json` (see `docs/level-builder-guide.md`) and validate with `npm run levels:check`.
+- **Add a Classic 2D puzzle:** Add a new single-plane level in `src/world/classic-levels.js` and add a matching unit test in `tests/`.
 
-- **Signs & crates:** Select a sign, aim its ground preview, and rotate it with
-  `Q`, the mouse wheel, or the rotate button. Drop equipment crates anywhere
-  along the route for the first passing troops to pick up.
-- **Builders:** Assign a soldier as a builder to raise stairs up to higher
-  ledges. Right-click a builder to pause it and save its planks for later, and
-  right-click again to resume.
-- **Campaign & designer:** Press `C` (or open `?campaign=1` through
-  `?campaign=12`) to play the twelve-level campaign, and press `N` after a win
-  to jump straight to the next level. In the built-in level designer, you can
-  paint terrain, place guards and rival drop pods, generate fresh corridor,
-  arena, or maze layouts, and tune rules like health, tool charges, and time
-  limits.
+## Project Map
 
-Your active level, campaign stage, and custom fortress settings live right in
-the URL, so any setup can be bookmarked or shared with a single click.
+```text
+├── index.html          # Main entry page, HUD containers, and welcome modal
+├── style.css           # UI, HUD, and level-editor styles
+├── src/
+│   ├── main.js         # Browser entrypoint and game loop
+│   ├── rules.js        # Tunable troop, kit, and guard rule definitions
+│   ├── simulation.js   # Core voxel siege simulation state & tick logic
+│   ├── urlSettings.js  # Shareable URL query parameter state
+│   ├── world/          # Voxel types, chunk grid, level loader, generators & Classic 2D levels
+│   ├── units/          # Troop pathing, roles, guards, and teams
+│   ├── items/          # Signs, crates, and equipment kits
+│   ├── engine/         # Three.js renderer and camera/pointer input
+│   ├── ui/             # HUD and in-browser level designer
+│   └── color/          # Theme sync and 3D scene palette mapping
+├── levels/             # Custom JSON levels
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Playwright browser tests & narrated demo scripts
+├── scripts/            # Standalone dist builder (build.mjs) & level tooling
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-## Have an idea? Make it real on GitHub
+## Scripts
 
-This game is open source on [GitHub](https://github.com/Simiacryptus/marching-orders).
-Whether you spotted a bug, want to share feedback, have an idea for a new sign,
-gear crate, or game mode, or want to fork the repository and build your own
-twist on the siege, you're warmly invited to jump in — opening an issue with a
-rough idea is just as welcome as a pull request.
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, theme checks, tests, and build       |
+
+## Contributing & License
+
+Ideas, bug reports, custom siege levels, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

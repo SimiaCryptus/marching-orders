@@ -148,9 +148,7 @@ function readStartupOptions() {
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
   const classicAlias = query.get('mode') === 'classic';
   const autostart =
-    query.get('autostart') === '1' ||
-    query.get('autostart') === 'true' ||
-    query.has('room');
+    query.get('autostart') === '1' || query.get('autostart') === 'true' || query.has('room');
   return {
     levelUrl: query.get('level'),
     levelData: hash.get('level'),
@@ -365,7 +363,8 @@ class Game {
       console.error(err);
       warning = `Could not load the requested level: ${err.message}. Loaded the default level instead.`;
     }
-    this.level = level || (this.classicMode ? buildClassicLevel(0) : await loadLevel(DEFAULT_LEVEL_URL));
+    this.level =
+      level || (this.classicMode ? buildClassicLevel(0) : await loadLevel(DEFAULT_LEVEL_URL));
 
     const bypassWelcome =
       opts.edit ||
@@ -431,7 +430,12 @@ class Game {
     if (syncUrl) {
       const c = (level && level.classic) || (level && level.campaign);
       if (c && Number.isInteger(c.index)) {
-        urlSettings.write({ campaign: c.index + 1, level: null, edit: false, classic: this.classicMode });
+        urlSettings.write({
+          campaign: c.index + 1,
+          level: null,
+          edit: false,
+          classic: this.classicMode,
+        });
       } else {
         urlSettings.write({ campaign: null, edit: false, classic: this.classicMode });
       }
@@ -723,8 +727,7 @@ class Game {
         else if (sign.kind === this.tool.key && sign.def.directional) {
           if (this.world && this.world.d === 1) sign.dir = turnAround(sign.dir);
           else sim.rotateSign(sign, 1);
-        }
-        else
+        } else
           this.hud.showToast(
             `There is already a ${sign.def.label} here — right-click or shift-click to pick it up.`,
             2000
@@ -861,7 +864,10 @@ class Game {
     }
     const tool = TOOLS.find((t) => t.hotkey && t.hotkey === e.key);
     if (tool) {
-      if (this.classicMode && (tool.kind !== 'sign' || (tool.key !== 'blocker' && tool.key !== 'arrow'))) {
+      if (
+        this.classicMode &&
+        (tool.kind !== 'sign' || (tool.key !== 'blocker' && tool.key !== 'arrow'))
+      ) {
         return;
       }
       this.selectTool(this.tool && this.tool.id === tool.id ? null : tool.id);

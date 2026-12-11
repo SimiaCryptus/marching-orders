@@ -33,8 +33,7 @@ export function cssColorToHexInt(raw, fallback = 0x151a22) {
 
 /** Read computed scene palette tokens from :root for Three.js rendering. */
 export function readScenePalette() {
-  const style =
-    typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+  const style = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
   const get = (prop, fallback) =>
     cssColorToHexInt(style ? style.getPropertyValue(prop) : '', fallback);
 

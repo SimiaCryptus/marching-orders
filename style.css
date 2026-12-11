@@ -250,7 +250,9 @@ a {
   text-align: center;
   color: var(--color-text);
   max-width: min(460px, 100%);
-  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(
+    100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
   overflow-y: auto;
   touch-action: pan-y;
   box-sizing: border-box;

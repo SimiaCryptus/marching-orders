@@ -33,7 +33,7 @@ export type Team = 'player' | 'enemy';
  *   dirt       — the soft block: diggable with a pickaxe, the standard obstacle material.
  *   stone      — hard structural block: not diggable, forces detours / gates / ladders.
  *   plank      — placed by the Builder role; solid.
-*   mud        — solid floor that slows every step taken onto it (rules.mudSpeed); diggable.
+ *   mud        — solid floor that slows every step taken onto it (rules.mudSpeed); diggable.
  *   ladder     — climbable, also counts as support (troops can stand "in" it).
  *   spikes     — lethal on contact: a troop that arrives in the cell *above* spikes dies.
  *   objective  — solid marker block, drawn as the vault floor. Purely cosmetic/semantic:
@@ -41,7 +41,15 @@ export type Team = 'player' | 'enemy';
  * Always verify unusual names against `VOXEL_BY_NAME`; an unknown name throws at build time.
  */
 export type VoxelName =
-  | 'air' | 'bedrock' | 'dirt' | 'stone' | 'plank' | 'ladder' | 'spikes' | 'objective' | 'mud';
+  | 'air'
+  | 'bedrock'
+  | 'dirt'
+  | 'stone'
+  | 'plank'
+  | 'ladder'
+  | 'spikes'
+  | 'objective'
+  | 'mud';
 
 /** Numeric voxel ids as stored in `World.data` (see `VOXEL` / `VOXEL_TYPES`). */
 export type VoxelId = number;
@@ -50,7 +58,15 @@ export type GuardType = 'sentry' | 'turret' | 'grenadier';
 export type SignKind = 'blocker' | 'arrow' | 'fan' | 'forward';
 /** Accepted on input and rewritten by the loader: turnLeft|turnRight|turn -> arrow, fanOut|divert -> fan. */
 export type LegacySignKind = 'turnLeft' | 'turnRight' | 'turn' | 'fanOut' | 'divert';
-export type EquipmentKind = 'rifle' | 'pickaxe' | 'ladder' | 'bridge' | 'medic' | 'grenade' | 'armor' | 'parachute';
+export type EquipmentKind =
+  | 'rifle'
+  | 'pickaxe'
+  | 'ladder'
+  | 'bridge'
+  | 'medic'
+  | 'grenade'
+  | 'armor'
+  | 'parachute';
 export type RoleName = 'builder';
 
 // ---------------------------------------------------------------------------------------
@@ -58,47 +74,47 @@ export type RoleName = 'builder';
 // ---------------------------------------------------------------------------------------
 
 export interface Rules {
-  /** def 10, 1..999 */            troopHp: number;
-  /** def 10, 1..999 */            enemyTroopHp: number;
-  /** def 2.5, 0.5..10 cells/s */  troopSpeed: number;
-  /** def 2.5, 0.5..10 cells/s */  enemyTroopSpeed: number;
+  /** def 10, 1..999 */ troopHp: number;
+  /** def 10, 1..999 */ enemyTroopHp: number;
+  /** def 2.5, 0.5..10 cells/s */ troopSpeed: number;
+  /** def 2.5, 0.5..10 cells/s */ enemyTroopSpeed: number;
   /** def 1, 0.5..2.5 (body size of enemy troops, cosmetic) */ enemyTroopScale: number;
-  /** def 2, 0..99 */              troopAttack: number;
-  /** def 8, 2..32 cells */        rifleRange: number;
-  /** def 3, 0..99 */              rifleAttack: number;
-  /** def 10, 1..999 voxels */     pickaxeCharges: number;
-  /** def 3, 1..99 segments */     ladderCharges: number;
-  /** def 4, 1..99 planks */       bridgeCharges: number;
-  /** def 5, 1..99 troops */       crateCapacity: number;
+  /** def 2, 0..99 */ troopAttack: number;
+  /** def 8, 2..32 cells */ rifleRange: number;
+  /** def 3, 0..99 */ rifleAttack: number;
+  /** def 10, 1..999 voxels */ pickaxeCharges: number;
+  /** def 3, 1..99 segments */ ladderCharges: number;
+  /** def 4, 1..99 planks */ bridgeCharges: number;
+  /** def 5, 1..99 troops */ crateCapacity: number;
   /** def 0.5, 0.1..1 — speed multiplier for steps onto mud */ mudSpeed: number;
-   /** def 6, 1..99 heals */        medicCharges: number;
-   /** def 4, 1..99 HP per heal */  medicHeal: number;
-   /** def 3, 1..16 cells */        medicRange: number;
-   /** def 1.5, 0.1..10 s */        medicCooldown: number;
-   /** def 3, 1..99 grenades */     grenadeCharges: number;
-   /** def 6, 2..16 cells */        grenadeRange: number;
-   /** def 2, 0..8 cells */         grenadeMinRange: number;
-   /** def 6, 0..99 */              grenadeAttack: number;
-   /** def 1.5, 0.5..5 cells */     grenadeSplash: number;
-   /** def 3, 0.5..10 s */          grenadeCooldown: number;
-   /** def 20, 1..999 damage */     armorPool: number;
-   /** def 0.5, 0.05..1 */          armorMitigation: number;
-   /** def 3, 1..99 falls */        parachuteCharges: number;
-  /** def 1, 0.1..10 */            guardHpScale: number;
-  /** def 1, 0.1..10 */            guardDamageScale: number;
-  /** def 1, 0.1..4 */             guardRangeScale: number;
-   /**
-    * Whether a kit takes the troop's single equipment slot (true) or stacks on top of anything
-    * it already carries (false). Defaults: everything exclusive except armor and parachute.
-    */
-   rifleExclusive: boolean;
-   pickaxeExclusive: boolean;
-   ladderExclusive: boolean;
-   bridgeExclusive: boolean;
-   medicExclusive: boolean;
-   grenadeExclusive: boolean;
-   armorExclusive: boolean;
-   parachuteExclusive: boolean;
+  /** def 6, 1..99 heals */ medicCharges: number;
+  /** def 4, 1..99 HP per heal */ medicHeal: number;
+  /** def 3, 1..16 cells */ medicRange: number;
+  /** def 1.5, 0.1..10 s */ medicCooldown: number;
+  /** def 3, 1..99 grenades */ grenadeCharges: number;
+  /** def 6, 2..16 cells */ grenadeRange: number;
+  /** def 2, 0..8 cells */ grenadeMinRange: number;
+  /** def 6, 0..99 */ grenadeAttack: number;
+  /** def 1.5, 0.5..5 cells */ grenadeSplash: number;
+  /** def 3, 0.5..10 s */ grenadeCooldown: number;
+  /** def 20, 1..999 damage */ armorPool: number;
+  /** def 0.5, 0.05..1 */ armorMitigation: number;
+  /** def 3, 1..99 falls */ parachuteCharges: number;
+  /** def 1, 0.1..10 */ guardHpScale: number;
+  /** def 1, 0.1..10 */ guardDamageScale: number;
+  /** def 1, 0.1..4 */ guardRangeScale: number;
+  /**
+   * Whether a kit takes the troop's single equipment slot (true) or stacks on top of anything
+   * it already carries (false). Defaults: everything exclusive except armor and parachute.
+   */
+  rifleExclusive: boolean;
+  pickaxeExclusive: boolean;
+  ladderExclusive: boolean;
+  bridgeExclusive: boolean;
+  medicExclusive: boolean;
+  grenadeExclusive: boolean;
+  armorExclusive: boolean;
+  parachuteExclusive: boolean;
 }
 
 export type RulesInput = Partial<Rules>;
@@ -170,8 +186,8 @@ export interface CratePlacement {
   team: Team;
   /** Integer > 0. Omit to use `rules.crateCapacity`. */
   capacity?: number;
-   /** Overrides `rules.<kind>Exclusive` for this crate only. Omit to follow the rule. */
-   exclusive?: boolean;
+  /** Overrides `rules.<kind>Exclusive` for this crate only. Omit to follow the rule. */
+  exclusive?: boolean;
 }
 
 // ---------------------------------------------------------------------------------------
@@ -211,20 +227,20 @@ export interface Budget {
 // Generator metadata (written by buildLevel() in level-builder.js; optional on hand-authored levels)
 // ---------------------------------------------------------------------------------------
 /**
-  * Which generator made the level and with what parameters, so the designer can show and tweak
-  * them. `id` is the manifest key in `src/world/generators/index.js`; every other key is one of
-  * that generator's declared parameters (see `generators/generator.d.ts`). Parameters left on
-  * auto are stored as `null`. Levels written before generators were pluggable have no `id`; the
-  * loader treats those as made by the default ('siege') generator.
-  */
+ * Which generator made the level and with what parameters, so the designer can show and tweak
+ * them. `id` is the manifest key in `src/world/generators/index.js`; every other key is one of
+ * that generator's declared parameters (see `generators/generator.d.ts`). Parameters left on
+ * auto are stored as `null`. Levels written before generators were pluggable have no `id`; the
+ * loader treats those as made by the default ('siege') generator.
+ */
 
 export interface GeneratorParams {
-   id: string;
-   [param: string]: number | string | boolean | null;
+  id: string;
+  [param: string]: number | string | boolean | null;
 }
 
 export interface CampaignTag {
-  index: number;  // 0-based
+  index: number; // 0-based
   length: number;
 }
 
@@ -273,8 +289,16 @@ export interface Level {
   budget: Budget;
   guards: Guard[];
   enemySpawners: EnemySpawner[];
-  signs: Required<SignPlacement> extends infer _ ? Array<{ kind: SignKind; pos: Vec3; dir: Facing; team: Team }> : never;
-   crates: Array<{ kind: EquipmentKind; pos: Vec3; team: Team; capacity?: number; exclusive?: boolean }>;
+  signs: Required<SignPlacement> extends infer _
+    ? Array<{ kind: SignKind; pos: Vec3; dir: Facing; team: Team }>
+    : never;
+  crates: Array<{
+    kind: EquipmentKind;
+    pos: Vec3;
+    team: Team;
+    capacity?: number;
+    exclusive?: boolean;
+  }>;
   voxels?: VoxelBlob;
   fills?: Fill[];
   generator?: GeneratorParams;

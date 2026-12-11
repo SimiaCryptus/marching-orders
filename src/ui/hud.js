@@ -200,7 +200,11 @@ export class Hud {
         chip.type = 'button';
         chip.dataset.themeId = theme.id;
         const swatches = el('span', 'theme-chip-swatches');
-        for (const color of [theme.swatches?.canvas, theme.swatches?.brand, theme.swatches?.accent]) {
+        for (const color of [
+          theme.swatches?.canvas,
+          theme.swatches?.brand,
+          theme.swatches?.accent,
+        ]) {
           if (!color) continue;
           const dot = el('span', 'theme-chip-dot');
           dot.style.background = color;
@@ -361,7 +365,8 @@ export class Hud {
       } else if (g.kind === 'sign') {
         for (const t of g.tools) {
           const entry = this.entries.get(t.id);
-          if (entry) entry.btn.classList.toggle('hidden', this.classicMode && !classicSigns.has(t.key));
+          if (entry)
+            entry.btn.classList.toggle('hidden', this.classicMode && !classicSigns.has(t.key));
         }
         if (this.classicMode && !classicSigns.has(g.current.key)) {
           const fallback = g.tools.find((t) => classicSigns.has(t.key));
@@ -468,9 +473,7 @@ export class Hud {
     this.closePopouts();
     this.overlayTitle.textContent = won ? 'Objective Secured' : 'Assault Failed';
     const bestPart =
-      bestTime !== null
-        ? ` · Best ${formatTime(bestTime)}${isNewBest ? ' (New Best!)' : ''}`
-        : '';
+      bestTime !== null ? ` · Best ${formatTime(bestTime)}${isNewBest ? ' (New Best!)' : ''}` : '';
     this.overlayText.textContent = `${won ? '' : `${sim.loseReason}. `}Saved ${sim.saved}/${sim.objective.required} · Lost ${sim.lost} · Time ${formatTime(sim.time)}${bestPart}`;
     this.nextBtn.classList.toggle('hidden', !(won && hasNext));
     this.overlay.classList.remove('hidden');

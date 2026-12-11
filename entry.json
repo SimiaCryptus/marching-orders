@@ -1,23 +1,23 @@
 {
-    "id": "marching-orders",
-    "title": "Marching Orders",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
-        "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
-        "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
-        "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
-        "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
-        "demo/series/04-level-designer/screenshots/03-generated-maze.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 5,
-    "section": "games",
-    "icon": "MO",
-    "launchLabel": "Open Marching Orders",
-    "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
+  "id": "marching-orders",
+  "title": "Marching Orders",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
+    "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
+    "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
+    "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
+    "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
+    "demo/series/04-level-designer/screenshots/03-generated-maze.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 5,
+  "section": "games",
+  "icon": "MO",
+  "launchLabel": "Open Marching Orders",
+  "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
 }
