@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Crates & Directional Signs",
         "subtitle": "Arm your column with pickaxes and rifles, then program their route with rotatable signs.",
-        "commands": [
-          "Crates ▾",
-          "Pickaxe",
-          "Signs ▾",
-          "Rotate [Q]"
-        ],
+        "commands": ["Crates ▾", "Pickaxe", "Signs ▾", "Rotate [Q]"],
         "theme": "system"
       },
       "id": 1,

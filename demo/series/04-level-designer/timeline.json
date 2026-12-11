@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Level Designer & Generators",
         "subtitle": "Build custom voxel fortresses, run Siege, Maze, and Arena generators, and share play links.",
-        "commands": [
-          "?edit",
-          "Rules & budgets",
-          "Generate",
-          "▶ Play [P]"
-        ],
+        "commands": ["?edit", "Rules & budgets", "Generate", "▶ Play [P]"],
         "theme": "system"
       },
       "id": 1,

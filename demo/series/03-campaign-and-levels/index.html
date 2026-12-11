@@ -1,61 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-default-theme="system">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 3 — Campaign Progression &amp; Custom Levels</title>
-  <meta name="demo-duration" content="58.7s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="5" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 3 — Campaign Progression &amp; Custom Levels</title>
+    <meta name="demo-duration" content="58.7s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="5" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+        </div>
+        <h1>Episode 3 — Campaign Progression &amp; Custom Levels</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T19:54:10.308Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 4</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (58.7s, 5 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 3 — Campaign Progression &amp; Custom Levels</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T19:54:10.308Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 4</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (58.7s, 5 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels <span class="status-badge passed">PASS (58.3s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels
+          <span class="status-badge passed">PASS (58.3s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.</figcaption>
-          <img src="screenshots/01-assault-menu.png" alt="Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions." loading="lazy" />
+          <figcaption>
+            Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.
+          </figcaption>
+          <img
+            src="screenshots/01-assault-menu.png"
+            alt="Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Campaign Level 1 generated deterministically with a starter siege layout.</figcaption>
-          <img src="screenshots/02-campaign-level-1.png" alt="Campaign Level 1 generated deterministically with a starter siege layout." loading="lazy" />
+          <figcaption>
+            Campaign Level 1 generated deterministically with a starter siege layout.
+          </figcaption>
+          <img
+            src="screenshots/02-campaign-level-1.png"
+            alt="Campaign Level 1 generated deterministically with a starter siege layout."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Campaign Level 4 in isometric view showing deeper fortifications and hazards.</figcaption>
-          <img src="screenshots/03-campaign-level-4.png" alt="Campaign Level 4 in isometric view showing deeper fortifications and hazards." loading="lazy" />
+          <figcaption>
+            Campaign Level 4 in isometric view showing deeper fortifications and hazards.
+          </figcaption>
+          <img
+            src="screenshots/03-campaign-level-4.png"
+            alt="Campaign Level 4 in isometric view showing deeper fortifications and hazards."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json.</figcaption>
-          <img src="screenshots/04-custom-trenches-level.png" alt="Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json." loading="lazy" />
+          <figcaption>
+            Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json.
+          </figcaption>
+          <img
+            src="screenshots/04-custom-trenches-level.png"
+            alt="Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Marching Orders</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Generated by <code>Marching Orders</code> Playwright demo suite.
+    </footer>
+  </body>
 </html>

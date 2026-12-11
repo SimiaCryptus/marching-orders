@@ -1,42 +1,352 @@
-<!DOCTYPE html>
-<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#131b26"},{"id":"bgSurface","type":"color","label":"Surface","default":"#202733"},{"id":"brandColor","type":"color","label":"Brand","default":"#ebbf4b"},{"id":"accentColor","type":"color","label":"Accent","default":"#82b5ff"},{"id":"textColor","type":"color","label":"Text","default":"#e2edf8"},{"id":"textMuted","type":"color","label":"Muted","default":"#b8c6d6"}]'>
-<head>
-  <meta charset="utf-8" />
-  <title>Marching Orders — Main Demo Video</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #131b26); overflow: hidden; }
-    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
-    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #131b26); z-index: 0; }
-  </style>
-</head>
-<body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="64.2" data-width="1920" data-height="1080">
-    <div class="backdrop"></div>
-    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;Marching Orders&quot;,&quot;subtitle&quot;:&quot;Steer marching columns through 3D voxel siege fortresses.&quot;,&quot;badges&quot;:[&quot;3D Voxel Siege&quot;,&quot;12-Level Campaign&quot;,&quot;Built-in Level Designer&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
-    <video id="clip-1" class="clip" src="assets/clips/01-battlefield-overview.mp4" data-start="3.2" data-duration="10.2" data-media-start="4.051" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
-    <video id="clip-2" class="clip" src="assets/clips/02-steering-and-crates.mp4" data-start="13.4" data-duration="9.2" data-media-start="28.29" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
-    <video id="clip-3" class="clip" src="assets/clips/02-steering-and-crates.mp4" data-start="22.6" data-duration="9.8" data-media-start="48.59" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
-    <video id="clip-4" class="clip" src="assets/clips/03-campaign-and-levels.mp4" data-start="32.4" data-duration="17.2" data-media-start="34.812" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
-    <video id="clip-5" class="clip" src="assets/clips/04-level-designer.mp4" data-start="49.6" data-duration="10.8" data-media-start="23.612" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:14;"></video>
-    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · Marching Orders&quot;,&quot;title&quot;:&quot;3D Voxel Battlefield Overview&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
-    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · Marching Orders&quot;,&quot;title&quot;:&quot;Equipment Crates &amp; Tunneling&quot;}" data-start="13.55" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
-    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · Marching Orders&quot;,&quot;title&quot;:&quot;Live Column Breach at 2× Speed&quot;}" data-start="22.75" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
-    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · Marching Orders&quot;,&quot;title&quot;:&quot;12-Level Campaign &amp; Custom Maps&quot;}" data-start="32.55" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
-    <div id="banner-5" class="clip" data-composition-id="banner-5" data-composition-src="compositions/generated/banner-5.html" data-variable-values="{&quot;eyebrow&quot;:&quot;05 · Marching Orders&quot;,&quot;title&quot;:&quot;Level Designer &amp; Map Generators&quot;}" data-start="49.75" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:34;"></div>
-    <div id="fx-2-1" class="clip" data-composition-id="fx-2-1" data-composition-src="compositions/generated/fx-2-1.html" data-variable-values="{&quot;x&quot;:957,&quot;y&quot;:181,&quot;label&quot;:&quot;Pickaxe Crate ×1 [2]&quot;}" data-start="16.111" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
-    <div id="fx-2-2" class="clip" data-composition-id="fx-2-2" data-composition-src="compositions/generated/fx-2-2.html" data-variable-values="{&quot;x&quot;:525,&quot;y&quot;:724,&quot;label&quot;:&quot;point-click&quot;}" data-start="18.28" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
-    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:1312,&quot;y&quot;:43,&quot;label&quot;:&quot;Speed 1× [F]&quot;}" data-start="25.543" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:52;"></div>
-    <div id="fx-3-2" class="clip" data-composition-id="fx-3-2" data-composition-src="compositions/generated/fx-3-2.html" data-variable-values="{&quot;x&quot;:1182,&quot;y&quot;:43,&quot;label&quot;:&quot;Resume [Space]&quot;}" data-start="28.992" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:53;"></div>
-    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1429,&quot;y&quot;:43,&quot;label&quot;:&quot;Isometric [I]&quot;}" data-start="37.05" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:54;"></div>
-    <div id="fx-5-1" class="clip" data-composition-id="fx-5-1" data-composition-src="compositions/generated/fx-5-1.html" data-variable-values="{&quot;x&quot;:1614,&quot;y&quot;:122,&quot;label&quot;:&quot;Generate&quot;}" data-start="52.09" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:55;"></div>
-    <div id="fx-5-2" class="clip" data-composition-id="fx-5-2" data-composition-src="compositions/generated/fx-5-2.html" data-variable-values="{&quot;x&quot;:1367,&quot;y&quot;:666,&quot;label&quot;:&quot;Generate&quot;}" data-start="58.609" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:56;"></div>
-    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Play Marching Orders&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — zero installs, open source on GitHub.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/marching-orders/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="60.4" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
-  </div>
-  <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = gsap.timeline({ paused: true });
-  </script>
-</body>
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#131b26"},{"id":"bgSurface","type":"color","label":"Surface","default":"#202733"},{"id":"brandColor","type":"color","label":"Brand","default":"#ebbf4b"},{"id":"accentColor","type":"color","label":"Accent","default":"#82b5ff"},{"id":"textColor","type":"color","label":"Text","default":"#e2edf8"},{"id":"textMuted","type":"color","label":"Muted","default":"#b8c6d6"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Marching Orders — Main Demo Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bgCanvas, #131b26);
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--bgCanvas, #131b26);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="64.2"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="backdrop"></div>
+      <div
+        id="intro"
+        class="clip"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-variable-values='{"durationSec":3.2,"eyebrow":"Cognotik Games","title":"Marching Orders","subtitle":"Steer marching columns through 3D voxel siege fortresses.","badges":["3D Voxel Siege","12-Level Campaign","Built-in Level Designer"]}'
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 20"
+      ></div>
+      <video
+        id="clip-1"
+        class="clip"
+        src="assets/clips/01-battlefield-overview.mp4"
+        data-start="3.2"
+        data-duration="10.2"
+        data-media-start="4.051"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 10;
+        "
+      ></video>
+      <video
+        id="clip-2"
+        class="clip"
+        src="assets/clips/02-steering-and-crates.mp4"
+        data-start="13.4"
+        data-duration="9.2"
+        data-media-start="28.29"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 11;
+        "
+      ></video>
+      <video
+        id="clip-3"
+        class="clip"
+        src="assets/clips/02-steering-and-crates.mp4"
+        data-start="22.6"
+        data-duration="9.8"
+        data-media-start="48.59"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 12;
+        "
+      ></video>
+      <video
+        id="clip-4"
+        class="clip"
+        src="assets/clips/03-campaign-and-levels.mp4"
+        data-start="32.4"
+        data-duration="17.2"
+        data-media-start="34.812"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 13;
+        "
+      ></video>
+      <video
+        id="clip-5"
+        class="clip"
+        src="assets/clips/04-level-designer.mp4"
+        data-start="49.6"
+        data-duration="10.8"
+        data-media-start="23.612"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 14;
+        "
+      ></video>
+      <div
+        id="banner-1"
+        class="clip"
+        data-composition-id="banner-1"
+        data-composition-src="compositions/generated/banner-1.html"
+        data-variable-values='{"eyebrow":"01 · Marching Orders","title":"3D Voxel Battlefield Overview"}'
+        data-start="3.35"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 30"
+      ></div>
+      <div
+        id="banner-2"
+        class="clip"
+        data-composition-id="banner-2"
+        data-composition-src="compositions/generated/banner-2.html"
+        data-variable-values='{"eyebrow":"02 · Marching Orders","title":"Equipment Crates &amp; Tunneling"}'
+        data-start="13.55"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 31"
+      ></div>
+      <div
+        id="banner-3"
+        class="clip"
+        data-composition-id="banner-3"
+        data-composition-src="compositions/generated/banner-3.html"
+        data-variable-values='{"eyebrow":"03 · Marching Orders","title":"Live Column Breach at 2× Speed"}'
+        data-start="22.75"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 32"
+      ></div>
+      <div
+        id="banner-4"
+        class="clip"
+        data-composition-id="banner-4"
+        data-composition-src="compositions/generated/banner-4.html"
+        data-variable-values='{"eyebrow":"04 · Marching Orders","title":"12-Level Campaign &amp; Custom Maps"}'
+        data-start="32.55"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 33"
+      ></div>
+      <div
+        id="banner-5"
+        class="clip"
+        data-composition-id="banner-5"
+        data-composition-src="compositions/generated/banner-5.html"
+        data-variable-values='{"eyebrow":"05 · Marching Orders","title":"Level Designer &amp; Map Generators"}'
+        data-start="49.75"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 34"
+      ></div>
+      <div
+        id="fx-2-1"
+        class="clip"
+        data-composition-id="fx-2-1"
+        data-composition-src="compositions/generated/fx-2-1.html"
+        data-variable-values='{"x":957,"y":181,"label":"Pickaxe Crate ×1 [2]"}'
+        data-start="16.111"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 50"
+      ></div>
+      <div
+        id="fx-2-2"
+        class="clip"
+        data-composition-id="fx-2-2"
+        data-composition-src="compositions/generated/fx-2-2.html"
+        data-variable-values='{"x":525,"y":724,"label":"point-click"}'
+        data-start="18.28"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 51"
+      ></div>
+      <div
+        id="fx-3-1"
+        class="clip"
+        data-composition-id="fx-3-1"
+        data-composition-src="compositions/generated/fx-3-1.html"
+        data-variable-values='{"x":1312,"y":43,"label":"Speed 1× [F]"}'
+        data-start="25.543"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 52"
+      ></div>
+      <div
+        id="fx-3-2"
+        class="clip"
+        data-composition-id="fx-3-2"
+        data-composition-src="compositions/generated/fx-3-2.html"
+        data-variable-values='{"x":1182,"y":43,"label":"Resume [Space]"}'
+        data-start="28.992"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 53"
+      ></div>
+      <div
+        id="fx-4-1"
+        class="clip"
+        data-composition-id="fx-4-1"
+        data-composition-src="compositions/generated/fx-4-1.html"
+        data-variable-values='{"x":1429,"y":43,"label":"Isometric [I]"}'
+        data-start="37.05"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 54"
+      ></div>
+      <div
+        id="fx-5-1"
+        class="clip"
+        data-composition-id="fx-5-1"
+        data-composition-src="compositions/generated/fx-5-1.html"
+        data-variable-values='{"x":1614,"y":122,"label":"Generate"}'
+        data-start="52.09"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 55"
+      ></div>
+      <div
+        id="fx-5-2"
+        class="clip"
+        data-composition-id="fx-5-2"
+        data-composition-src="compositions/generated/fx-5-2.html"
+        data-variable-values='{"x":1367,"y":666,"label":"Generate"}'
+        data-start="58.609"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 56"
+      ></div>
+      <div
+        id="outro"
+        class="clip"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-variable-values='{"durationSec":3.8,"heading":"Play Marching Orders","subtitle":"Play free in your browser — zero installs, open source on GitHub.","url":"games.cognotik.com/games/marching-orders/","cta":"Play Now"}'
+        data-start="60.4"
+        data-duration="3.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 80"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
 </html>

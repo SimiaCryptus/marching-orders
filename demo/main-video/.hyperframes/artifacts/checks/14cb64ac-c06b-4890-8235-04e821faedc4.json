@@ -68,17 +68,7 @@
     "infoCount": 0,
     "findings": [],
     "duration": 64.2,
-    "samples": [
-      3.567,
-      10.7,
-      17.833,
-      24.967,
-      32.1,
-      39.233,
-      46.367,
-      53.5,
-      60.633
-    ],
+    "samples": [3.567, 10.7, 17.833, 24.967, 32.1, 39.233, 46.367, 53.5, 60.633],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
@@ -106,13 +96,7 @@
     "infoCount": 0,
     "findings": [],
     "enabled": true,
-    "samples": [
-      3.567,
-      17.833,
-      32.1,
-      46.367,
-      60.633
-    ],
+    "samples": [3.567, 17.833, 32.1, 46.367, 60.633],
     "checked": 3,
     "passed": 3
   },
@@ -155,9 +139,7 @@
           "height": 31
         },
         "time": 3.372,
-        "times": [
-          3.372
-        ],
+        "times": [3.372],
         "fontPx": 26,
         "floorPx": 28,
         "seconds": 2.998,
@@ -186,9 +168,7 @@
           "height": 31
         },
         "time": 13.614,
-        "times": [
-          13.614
-        ],
+        "times": [13.614],
         "fontPx": 26,
         "floorPx": 28,
         "seconds": 2.998,
@@ -217,9 +197,7 @@
           "height": 31
         },
         "time": 22.857,
-        "times": [
-          22.857
-        ],
+        "times": [22.857],
         "fontPx": 26,
         "floorPx": 28,
         "seconds": 2.998,
@@ -248,9 +226,7 @@
           "height": 31
         },
         "time": 32.6,
-        "times": [
-          32.6
-        ],
+        "times": [32.6],
         "fontPx": 26,
         "floorPx": 28,
         "seconds": 2.997,
@@ -279,9 +255,7 @@
           "height": 31
         },
         "time": 49.836,
-        "times": [
-          49.836
-        ],
+        "times": [49.836],
         "fontPx": 26,
         "floorPx": 28,
         "seconds": 2.998,

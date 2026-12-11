@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Battlefield Overview",
         "subtitle": "Explore the 3D voxel diorama, camera controls, isometric view, and simulation pacing.",
-        "commands": [
-          "Orbit & Zoom",
-          "Isometric [I]",
-          "Speed [F]",
-          "Pause [Space]"
-        ],
+        "commands": ["Orbit & Zoom", "Isometric [I]", "Speed [F]", "Pause [Space]"],
         "theme": "system"
       },
       "id": 1,

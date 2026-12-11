@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Campaign & Custom Levels",
         "subtitle": "Launch the 12-level procedural campaign or load standalone JSON maps from a URL.",
-        "commands": [
-          "Menu [M]",
-          "Campaign [C]",
-          "?campaign=4",
-          "?level=levels/trenches.json"
-        ],
+        "commands": ["Menu [M]", "Campaign [C]", "?campaign=4", "?level=levels/trenches.json"],
         "theme": "system"
       },
       "id": 1,

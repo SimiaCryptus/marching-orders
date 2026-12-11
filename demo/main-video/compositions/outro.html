@@ -7,8 +7,16 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 76% 24%, color-mix(in oklch, var(--brandColor, #ebbf4b) 22%, transparent), transparent 48%),
-        radial-gradient(circle at 24% 76%, color-mix(in oklch, var(--accentColor, #82b5ff) 18%, transparent), transparent 48%),
+        radial-gradient(
+          circle at 76% 24%,
+          color-mix(in oklch, var(--brandColor, #ebbf4b) 22%, transparent),
+          transparent 48%
+        ),
+        radial-gradient(
+          circle at 24% 76%,
+          color-mix(in oklch, var(--accentColor, #82b5ff) 18%, transparent),
+          transparent 48%
+        ),
         var(--bgCanvas, #131b26);
       font-family: Inter, sans-serif;
       color: var(--textColor, #e2edf8);
@@ -33,13 +41,23 @@
       flex: 1;
       border-radius: 4px;
     }
-    .outro-heading { margin: 0 0 18px; font-size: 74px; font-weight: 900; letter-spacing: -0.025em; color: #f4f8fc; }
-    .outro-sub { margin: 0 0 34px; font-size: 28px; color: var(--textMuted, #b8c6d6); }
+    .outro-heading {
+      margin: 0 0 18px;
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #f4f8fc;
+    }
+    .outro-sub {
+      margin: 0 0 34px;
+      font-size: 28px;
+      color: var(--textMuted, #b8c6d6);
+    }
     .outro-url {
       display: inline-block;
       padding: 18px 36px;
       border-radius: 12px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 30px;
       font-weight: 800;
       color: #131b26;
@@ -49,12 +67,12 @@
   <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
     <div class="outro-card">
       <div class="outro-voxels" data-layout-ignore>
-        <div class="outro-voxel" style="background:#ebbf4b;"></div>
-        <div class="outro-voxel" style="background:#d69f3a;"></div>
-        <div class="outro-voxel" style="background:#59d48d;"></div>
-        <div class="outro-voxel" style="background:#82b5ff;"></div>
-        <div class="outro-voxel" style="background:#5e97eb;"></div>
-        <div class="outro-voxel" style="background:#ebbf4b;"></div>
+        <div class="outro-voxel" style="background: #ebbf4b"></div>
+        <div class="outro-voxel" style="background: #d69f3a"></div>
+        <div class="outro-voxel" style="background: #59d48d"></div>
+        <div class="outro-voxel" style="background: #82b5ff"></div>
+        <div class="outro-voxel" style="background: #5e97eb"></div>
+        <div class="outro-voxel" style="background: #ebbf4b"></div>
       </div>
       <h1 class="outro-heading" id="outro-heading">Play Marching Orders</h1>
       <p class="outro-sub" id="outro-sub"></p>
@@ -63,13 +81,22 @@
   </div>
   <script>
     const vars = window.__hyperframes?.getVariables?.() || {};
-    if (vars.heading) document.getElementById("outro-heading").textContent = vars.heading;
-    if (vars.subtitle) document.getElementById("outro-sub").textContent = vars.subtitle;
-    if (vars.url) document.getElementById("outro-url").textContent = vars.url;
+    if (vars.heading) document.getElementById('outro-heading').textContent = vars.heading;
+    if (vars.subtitle) document.getElementById('outro-sub').textContent = vars.subtitle;
+    if (vars.url) document.getElementById('outro-url').textContent = vars.url;
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(".outro-card", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05)
-      .fromTo("#outro-url", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.35);
-    window.__timelines["outro"] = tl;
+    tl.fromTo(
+      '.outro-card',
+      { opacity: 0, y: 24, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' },
+      0.05
+    ).fromTo(
+      '#outro-url',
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' },
+      0.35
+    );
+    window.__timelines['outro'] = tl;
   </script>
 </template>
