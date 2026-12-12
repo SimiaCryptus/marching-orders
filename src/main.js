@@ -377,7 +377,7 @@ class Game {
       if (!bypassWelcome) this.showWelcome();
     }
     if (warning) this.notify(warning, 8000);
-    requestAnimationFrame((t) => this.loop(t));
+    this.renderer.gl.setAnimationLoop((t) => this.loop(t));
   }
 
   notify(text, ms = 3000) {
@@ -486,9 +486,9 @@ class Game {
   // ---- frame ----------------------------------------------------------------------
 
   loop(now) {
-    requestAnimationFrame((t) => this.loop(t));
     const frameDt = Math.min(0.1, (now - this.lastTime) / 1000);
     this.lastTime = now;
+    if (this._xrSession) this._xrSession.update(frameDt);
 
     const editing = this.mode === MODE.EDIT;
     const sim = editing ? this.editor.sim : this.sim;
@@ -993,4 +993,52 @@ game.start().catch((err) => {
   document.getElementById('hud').innerHTML =
     `<div class="panel" style="top:12px;left:12px">Failed to start: ${err.message}<br>` +
     'Serve this folder over HTTP (e.g. <code>npx serve .</code>) — ES modules and level fetching do not work from file://.</div>';
+});
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------
+async function enterMarchingOrdersXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  if (typeof game.hideWelcome === 'function') game.hideWelcome();
+  game.paused = false;
+
+  const contentObjects = [game.renderer.worldGroup, game.renderer.dynamic, game.renderer.decor];
+  game._xrSession = await CognotikXR.start({
+    renderer: game.renderer.gl,
+    scene: game.renderer.scene,
+    camera: game.renderer.camera,
+    controls: game.renderer.controls,
+    contentObjects,
+    tabletopSizeMeters: 0.9,
+    simulator: Boolean(ctx.simulator),
+    hud: {
+      controls: [
+        {
+          id: 'pause',
+          label: 'Play/Pause',
+          onClick: () => {
+            game.paused = !game.paused;
+          },
+        },
+        { id: 'speed', label: 'Speed', onClick: () => game.cycleSpeed() },
+        { id: 'reset', label: 'Reset', onClick: () => game.reset({ keepCamera: true }) },
+        { id: 'next', label: 'Next', onClick: () => game.playNextCampaignLevel() },
+      ],
+    },
+    onSessionEnd: () => {
+      game._xrSession = null;
+    },
+  });
+  return game._xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterMarchingOrdersXR,
+    exit: () => game._xrSession && game._xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterMarchingOrdersXR((ev && ev.detail) || {}).catch((err) =>
+    console.warn('[marching-orders XR]', err)
+  );
 });

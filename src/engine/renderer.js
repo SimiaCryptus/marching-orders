@@ -868,7 +868,7 @@ export class Renderer {
 
   update(dt) {
     this.elapsed += dt;
-    this.controls.update();
+    if (this.controls.enabled) this.controls.update();
     this.particles.update(dt);
     for (let i = this.tracers.length - 1; i >= 0; i--) {
       const t = this.tracers[i];

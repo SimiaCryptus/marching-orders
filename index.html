@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="cognotik-xr" content="native" />
     <title>Marching Orders</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -81,8 +82,9 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          "three": "/lib/xr/vendor/three/three.module.js",
+          "three/addons/": "/lib/xr/vendor/three/addons/",
+          "cognotik-xr": "/lib/xr/cognotik-xr.js"
         }
       }
     </script>
