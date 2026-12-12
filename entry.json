@@ -1,6 +1,10 @@
 {
   "id": "marching-orders",
   "title": "Marching Orders",
+  "tags": [
+    "3D & Voxel",
+    "Strategy"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
