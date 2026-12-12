@@ -1,10 +1,7 @@
 {
   "id": "marching-orders",
   "title": "Marching Orders",
-  "tags": [
-    "3D & Voxel",
-    "Strategy"
-  ],
+  "tags": ["3D & Voxel", "Strategy"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
@@ -26,15 +23,8 @@
   "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.",
   "xr": {
     "tier": "native-xr",
-    "modes": [
-      "immersive-ar",
-      "immersive-vr"
-    ],
-    "inputs": [
-      "hand-tracking",
-      "controllers",
-      "gaze-pinch"
-    ],
+    "modes": ["immersive-ar", "immersive-vr"],
+    "inputs": ["hand-tracking", "controllers", "gaze-pinch"],
     "comfort": "comfortable"
   }
 }

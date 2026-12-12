@@ -77,10 +77,15 @@ export class Hud {
     this.top = el('div', 'panel', 'hud-top');
     const titleRow = el('div', 'hud-title-row');
     this.title = el('div', 'hud-level-title');
+    const badges = el('div', 'hud-badges');
+    this.difficultyBadge = el('span', 'difficulty-badge', 'hud-difficulty-badge');
+    this.difficultyBadge.textContent = 'Normal';
+    this.difficultyBadge.title = 'Grade 10 (Normal)';
     this.classicBadge = el('span', 'classic-badge hidden', 'hud-classic-badge');
     this.classicBadge.textContent = 'CLASSIC';
     this.classicBadge.title = 'Classic 2D Pathing mode (single-plane, core signs only)';
-    titleRow.append(this.title, this.classicBadge);
+    badges.append(this.difficultyBadge, this.classicBadge);
+    titleRow.append(this.title, badges);
     this.top.append(titleRow);
     this.stats = {};
     for (const [key, label] of [
@@ -188,6 +193,19 @@ export class Hud {
     modeGrid.append(this.menuSigBtn, this.menuClassicBtn);
     modeSection.append(modeLabel, modeGrid);
     menuCard.append(modeSection);
+
+    // Difficulty selector inside Pause Menu
+    const diffSection = el('div', 'menu-difficulty-section');
+    const diffLabel = el('label', 'theme-picker-label');
+    diffLabel.htmlFor = 'menu-difficulty';
+    diffLabel.textContent = 'Difficulty';
+    this.menuDifficultySelect = el('select', 'difficulty-select', 'menu-difficulty');
+    this.menuDifficultySelect.setAttribute('aria-label', 'Difficulty');
+    this.menuDifficultySelect.addEventListener('change', (e) => {
+      handlers.onSelectDifficulty?.(e.target.value);
+    });
+    diffSection.append(diffLabel, this.menuDifficultySelect);
+    menuCard.append(diffSection);
 
     this.themeChips = new Map();
     if (Array.isArray(handlers.themes) && handlers.themes.length) {
@@ -489,6 +507,23 @@ export class Hud {
       const active = id === themeId;
       chip.classList.toggle('active', active);
       chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  populateDifficultySelect(populateFn) {
+    if (this.menuDifficultySelect && typeof populateFn === 'function') {
+      populateFn(this.menuDifficultySelect);
+    }
+  }
+
+  setDifficulty(info) {
+    if (!info) return;
+    if (this.difficultyBadge) {
+      this.difficultyBadge.textContent = info.shortLabel || info.label;
+      this.difficultyBadge.title = info.label;
+    }
+    if (this.menuDifficultySelect && this.menuDifficultySelect.value !== info.id) {
+      this.menuDifficultySelect.value = info.id;
     }
   }
 }

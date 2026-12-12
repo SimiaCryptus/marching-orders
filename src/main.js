@@ -13,6 +13,8 @@ import { DIR_LABELS, turnAround, turnLeft, turnRight } from './units/pathing.js'
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig, applyDifficultyToLevel } from './difficultyConfig.js';
 
 // Fixed-timestep simulation decoupled from the render frame rate (idea.md §6).
 const FIXED_DT = 1 / 60;
@@ -140,6 +142,11 @@ const urlSettings = createUrlSettings({
       parse: parsers.bool,
       serialize: (v) => (v ? '1' : null),
     },
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
   },
 });
 
@@ -167,6 +174,7 @@ class Game {
       themes,
       onSelectTool: (id) => this.selectTool(this.tool && this.tool.id === id ? null : id),
       onSelectTheme: (id) => this.themeSync?.select(id),
+      onSelectDifficulty: (id) => this.difficultySync?.set(id),
       onRestart: () => this.reset({ keepCamera: true }),
       onTogglePause: () => this.togglePause(),
       onToggleIso: () => this.toggleIso(),
@@ -224,10 +232,22 @@ class Game {
     this.welcomeRecordEl = document.getElementById('welcome-record');
     this.welcomeSigBtn = document.getElementById('mode-signature');
     this.welcomeClassicBtn = document.getElementById('mode-classic');
+    this.welcomeDifficultySelect = document.getElementById('welcome-difficulty');
     this.welcomePlayBtn = document.getElementById('welcome-play');
     this.welcomeCampaignBtn = document.getElementById('welcome-campaign');
     this.welcomeHelpBtn = document.getElementById('welcome-help');
     this.bindWelcome();
+
+    this.difficultyInfo = null;
+    this.difficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
+    this.difficultySync = createDifficultySync({
+      onApply: (info, { source }) => this.applyDifficulty(info, source),
+    });
+    this.hud.populateDifficultySelect((el) => this.difficultySync.populateSelect(el));
+    if (this.welcomeDifficultySelect) {
+      this.difficultySync.populateSelect(this.welcomeDifficultySelect);
+    }
+    this.hud.setDifficulty(this.difficultyInfo || this.difficultySync.getInfo());
 
     document.addEventListener('visibilitychange', () => {
       if (
@@ -252,12 +272,40 @@ class Game {
     if (!this.welcomeEl) return;
     this.welcomeSigBtn?.addEventListener('click', () => this.selectWelcomeMode(false));
     this.welcomeClassicBtn?.addEventListener('click', () => this.selectWelcomeMode(true));
+    this.welcomeDifficultySelect?.addEventListener('change', (e) => {
+      this.difficultySync?.set(e.target.value);
+    });
     this.welcomePlayBtn?.addEventListener('click', () => this.dismissWelcome());
     this.welcomeCampaignBtn?.addEventListener('click', () => {
       this.dismissWelcome({ start: false });
       this.startCampaign(0);
     });
     this.welcomeHelpBtn?.addEventListener('click', () => this.toggleHelp(true));
+  }
+
+  applyDifficulty(info, source) {
+    this.difficultyInfo = info;
+    this.difficultyConfig = getDifficultyConfig(info.id);
+    this.hud.setDifficulty(info);
+    if (this.welcomeDifficultySelect && this.welcomeDifficultySelect.value !== info.id) {
+      this.welcomeDifficultySelect.value = info.id;
+    }
+    if (source !== 'boot' && source !== 'url') {
+      urlSettings.write({ difficulty: info.id });
+    }
+    if (!this.level || this.mode !== MODE.PLAY || source === 'boot' || source === 'url') {
+      return;
+    }
+    if (this.welcomeOpen || !this.sim || this.sim.time < 0.1 || this.ended) {
+      const keepPaused = this.paused || this.welcomeOpen || this.menuOpen;
+      this.reset({ keepCamera: true });
+      if (keepPaused) this.setPaused(true);
+    } else {
+      this.hud.showToast(
+        `Difficulty set to ${info.label} — restart [R] or start next level to apply.`,
+        3500
+      );
+    }
   }
 
   selectWelcomeMode(classic) {
@@ -386,8 +434,9 @@ class Game {
   }
 
   reset({ keepCamera = false } = {}) {
-    this.world = buildWorld(this.level);
-    this.sim = new Simulation(this.world, this.level);
+    const effectiveLevel = applyDifficultyToLevel(this.level, this.difficultyConfig);
+    this.world = buildWorld(effectiveLevel);
+    this.sim = new Simulation(this.world, effectiveLevel);
     this.renderer.setWorld(this.world, { resetCamera: !keepCamera });
     this.renderer.setupLevel(this.sim);
     this.accumulator = 0;
