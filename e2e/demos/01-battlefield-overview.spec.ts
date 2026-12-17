@@ -71,7 +71,7 @@ test("Episode 1: Battlefield overview, camera orbit, isometric mode, and speed c
 
   await page.goto(appUrl);
   await waitForGameReady(page, "play");
-  await expect(page.locator("#hud-top h1")).toContainText("Tutorial Outpost");
+  await expect(page.locator("#hud-top .hud-level-title")).toContainText("Tutorial Outpost");
 
   await narrator.say(page, NARRATION.intro);
   await demo.capture(

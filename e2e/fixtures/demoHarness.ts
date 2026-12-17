@@ -63,11 +63,16 @@ export async function waitForGameReady(
   if (mode === "edit") {
     await page.locator("#editor-panel").waitFor({ state: "visible", timeout: 20000 });
   } else {
-    await page.locator("#hud-top h1").waitFor({ state: "visible", timeout: 20000 });
+    const welcomePlay = page.locator("#welcome-overlay:not(.hidden) #welcome-play");
+    if (await welcomePlay.isVisible().catch(() => false)) {
+      await welcomePlay.click();
+      await page.locator("#welcome-overlay").waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+    }
+    await page.locator("#hud-top .hud-level-title").waitFor({ state: "visible", timeout: 20000 });
     await page.waitForFunction(
       () => {
-        const h1 = document.querySelector("#hud-top h1");
-        return Boolean(h1 && h1.textContent && h1.textContent.trim().length > 0);
+        const title = document.querySelector("#hud-top .hud-level-title");
+        return Boolean(title && title.textContent && title.textContent.trim().length > 0);
       },
       { timeout: 20000 },
     );

@@ -3,45 +3,36 @@
   "slug": "03-campaign-and-levels",
   "title": "Episode 3 — Campaign Progression & Custom Levels",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-10T19:54:10.306Z",
-  "clockOriginEpochMs": 1796932385463,
+  "generatedAt": "2026-12-17T04:34:23.423Z",
+  "clockOriginEpochMs": 1797482038698,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "durationMs": 58680,
-    "rawVideoDurationMs": 58160
+    "durationMs": 24725
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2512,
-      "durationMs": 2511,
+      "startMs": 10,
+      "endMs": 2557,
+      "durationMs": 2547,
       "label": "Campaign & Custom Levels"
     },
     "gameplay": {
-      "startMs": 2512,
-      "endMs": 54268,
-      "durationMs": 51756,
+      "startMs": 2557,
+      "endMs": 24725,
+      "durationMs": 22168,
       "label": "gameplay"
     },
-    "outroSplash": {
-      "startMs": 54268,
-      "endMs": 58207,
-      "durationMs": 3939,
-      "label": "Explore Marching Orders · Voxel Siege"
-    },
+    "outroSplash": null,
     "sections": [
       {
         "title": "Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels",
-        "status": "passed",
+        "status": "failed",
         "startMs": 0,
-        "endMs": 58208,
-        "durationMs": 58275
+        "endMs": 22639,
+        "durationMs": 22744
       }
     ]
   },
@@ -49,8 +40,8 @@
     {
       "kind": "splash_intro",
       "label": "Campaign & Custom Levels",
-      "startMs": 1,
-      "endMs": 2512,
+      "startMs": 10,
+      "endMs": 2557,
       "box": {
         "x": 165.1,
         "y": 305.5,
@@ -65,270 +56,16 @@
         "badge": "Episode 3",
         "title": "Campaign & Custom Levels",
         "subtitle": "Launch the 12-level procedural campaign or load standalone JSON maps from a URL.",
-        "commands": ["Menu [M]", "Campaign [C]", "?campaign=4", "?level=levels/trenches.json"],
+        "commands": [
+          "Menu [M]",
+          "Campaign [C]",
+          "?campaign=4",
+          "?level=levels/trenches.json"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2511
-    },
-    {
-      "kind": "narration",
-      "label": "cue-1",
-      "startMs": 4002,
-      "endMs": 11762,
-      "durationMs": 7760,
-      "data": {
-        "cueIndex": 1,
-        "text": "Marching Orders ships with a twelve-level procedural campaign plus support for standalone JSON levels loaded directly from the URL.",
-        "mode": "say",
-        "provider": "elevenlabs"
-      },
-      "id": 2
-    },
-    {
-      "kind": "narration",
-      "label": "cue-2",
-      "startMs": 12255,
-      "endMs": 20895,
-      "durationMs": 8640,
-      "data": {
-        "cueIndex": 2,
-        "text": "Opening the Assault Menu automatically pauses the simulation, giving you quick access to restart, launch the campaign, or jump into the level designer.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 3
-    },
-    {
-      "kind": "click",
-      "label": "Menu [M]",
-      "startMs": 14727,
-      "endMs": 15884,
-      "point": {
-        "x": 1372.3,
-        "y": 39.5,
-        "normX": 0.953,
-        "normY": 0.0395
-      },
-      "box": {
-        "x": 1329.5,
-        "y": 23,
-        "width": 85.5,
-        "height": 33,
-        "normX": 0.9233,
-        "normY": 0.023,
-        "normWidth": 0.0593,
-        "normHeight": 0.033
-      },
-      "target": {
-        "tag": "button",
-        "className": "btn",
-        "text": "Menu [M]"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 12255
-      },
-      "id": 4,
-      "durationMs": 1157
-    },
-    {
-      "kind": "screenshot",
-      "label": "assault-menu",
-      "startMs": 21543,
-      "endMs": 22185,
-      "data": {
-        "slug": "assault-menu",
-        "narrative": "Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.",
-        "imageRelPath": "screenshots/01-assault-menu.png",
-        "index": 1
-      },
-      "id": 5,
-      "durationMs": 642
-    },
-    {
-      "kind": "narration",
-      "label": "cue-3",
-      "startMs": 22185,
-      "endMs": 30505,
-      "durationMs": 8320,
-      "data": {
-        "cueIndex": 3,
-        "text": "Click Campaign to start level one. Every campaign map is deterministically built with a balanced toolkit budget matched to its obstacles.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 6
-    },
-    {
-      "kind": "click",
-      "label": "Campaign [C]",
-      "startMs": 24728,
-      "endMs": 25968,
-      "point": {
-        "x": 753.9,
-        "y": 448,
-        "normX": 0.5235,
-        "normY": 0.448
-      },
-      "box": {
-        "x": 692.1,
-        "y": 430,
-        "width": 123.5,
-        "height": 36,
-        "normX": 0.4806,
-        "normY": 0.43,
-        "normWidth": 0.0858,
-        "normHeight": 0.036
-      },
-      "target": {
-        "tag": "button",
-        "className": "btn",
-        "text": "Campaign [C]"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 22185
-      },
-      "id": 7,
-      "durationMs": 1240
-    },
-    {
-      "kind": "screenshot",
-      "label": "campaign-level-1",
-      "startMs": 34814,
-      "endMs": 35481,
-      "data": {
-        "slug": "campaign-level-1",
-        "narrative": "Campaign Level 1 generated deterministically with a starter siege layout.",
-        "imageRelPath": "screenshots/02-campaign-level-1.png",
-        "index": 2
-      },
-      "id": 8,
-      "durationMs": 667
-    },
-    {
-      "kind": "narration",
-      "label": "cue-4",
-      "startMs": 35481,
-      "endMs": 42521,
-      "durationMs": 7040,
-      "data": {
-        "cueIndex": 4,
-        "text": "Later stages like Campaign level four ramp up corridor length, enemy patrols, and fortified stone keeps.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 9
-    },
-    {
-      "kind": "click",
-      "label": "Isometric [I]",
-      "startMs": 39462,
-      "endMs": 40756,
-      "point": {
-        "x": 1154.2,
-        "y": 39.5,
-        "normX": 0.8015,
-        "normY": 0.0395
-      },
-      "box": {
-        "x": 1103.4,
-        "y": 23,
-        "width": 101.7,
-        "height": 33,
-        "normX": 0.7662,
-        "normY": 0.023,
-        "normWidth": 0.0706,
-        "normHeight": 0.033
-      },
-      "target": {
-        "tag": "button",
-        "className": "btn",
-        "text": "Isometric [I]"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 36956
-      },
-      "id": 10,
-      "durationMs": 1294
-    },
-    {
-      "kind": "screenshot",
-      "label": "campaign-level-4",
-      "startMs": 43123,
-      "endMs": 43696,
-      "data": {
-        "slug": "campaign-level-4",
-        "narrative": "Campaign Level 4 in isometric view showing deeper fortifications and hazards.",
-        "imageRelPath": "screenshots/03-campaign-level-4.png",
-        "index": 3
-      },
-      "id": 11,
-      "durationMs": 573
-    },
-    {
-      "kind": "narration",
-      "label": "cue-5",
-      "startMs": 43696,
-      "endMs": 52016,
-      "durationMs": 8320,
-      "data": {
-        "cueIndex": 5,
-        "text": "You can also load hand-authored levels such as Trenches via the level query parameter, complete with mud, bridges, and custom rules.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 12
-    },
-    {
-      "kind": "screenshot",
-      "label": "custom-trenches-level",
-      "startMs": 53529,
-      "endMs": 54161,
-      "data": {
-        "slug": "custom-trenches-level",
-        "narrative": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json.",
-        "imageRelPath": "screenshots/04-custom-trenches-level.png",
-        "index": 4
-      },
-      "id": 13,
-      "durationMs": 632
-    },
-    {
-      "kind": "splash_outro",
-      "label": "Explore Marching Orders · Voxel Siege",
-      "startMs": 54268,
-      "endMs": 58207,
-      "box": {
-        "x": 168.4,
-        "y": 230.6,
-        "width": 1103.2,
-        "height": 574.7,
-        "normX": 0.1169,
-        "normY": 0.2306,
-        "normWidth": 0.7661,
-        "normHeight": 0.5747
-      },
-      "data": {
-        "heading": "Explore Marching Orders · Voxel Siege",
-        "repoUrl": "https://games.cognotik.com/games/marching-orders/index.html",
-        "installCmd": "npx serve games/marching-orders",
-        "theme": "newGame",
-        "qrBox": {
-          "x": 945.6,
-          "y": 377.6,
-          "width": 254.1,
-          "height": 280.7,
-          "normX": 0.6566,
-          "normY": 0.3776,
-          "normWidth": 0.1765,
-          "normHeight": 0.2807
-        }
-      },
-      "id": 14,
-      "durationMs": 3939
+      "durationMs": 2547
     }
   ]
 }
