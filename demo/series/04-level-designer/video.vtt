@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:03.888 --> 00:00:13.168
+00:00:03.837 --> 00:00:13.117
 Marching Orders includes a full floating Level Designer where you can sculpt voxel terrain, paint Player or Enemy pods and guards, and tune every game rule.
 
 2
-00:00:14.451 --> 00:00:22.451
+00:00:14.273 --> 00:00:22.273
 The Rules and budgets tab exposes every simulation parameter, from lethal fall height and hit points to rifle range and crate budgets.
 
 3
-00:00:23.732 --> 00:00:33.172
+00:00:23.466 --> 00:00:32.906
 Under Generate, switch between pluggable map generators. Picking Maze and clicking Generate builds a complete labyrinth with traps and enemy patrols.
 
 4
-00:00:34.491 --> 00:00:41.931
+00:00:34.011 --> 00:00:41.451
 Switch to Arena for an open pitched battle between opposing columns, or load any of the twelve campaign levels to customize.
 
 5
-00:00:43.060 --> 00:00:51.220
+00:00:42.486 --> 00:00:50.646
 The Share tab exports JSON or copies a self-contained play link, and pressing Play launches your custom siege immediately.
 

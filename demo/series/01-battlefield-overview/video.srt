@@ -1,20 +1,20 @@
 1
-00:00:13,022 --> 00:00:22,382
+00:00:04,845 --> 00:00:14,205
 Welcome to Marching Orders, a Lemmings-inspired 3D voxel siege game where you steer an entire column of alien soldiers into a fortified tower.
 
 2
-00:00:26,101 --> 00:00:34,981
+00:00:15,435 --> 00:00:24,315
 Drag anywhere on the battlefield to orbit the diorama, inspect the dirt wall, enemy patrol, and the garrisoned stone keep holding the golden vault.
 
 3
-00:01:39,850 --> 00:01:46,490
+00:00:31,433 --> 00:00:38,073
 Toggle Isometric view for a crisp tactical board perspective that makes sightlines and chokepoints easy to read.
 
 4
-00:01:56,492 --> 00:02:03,772
+00:00:39,269 --> 00:00:46,549
 Use the top-right controls to accelerate the march up to four times speed, or pause at any moment to plan your next move.
 
 5
-00:02:32,420 --> 00:02:40,820
+00:00:49,811 --> 00:00:58,211
 Reset the camera with a single click and watch your reinforcements pour from the drop pod. Next, we will equip troops and steer the column.
 
