@@ -7,7 +7,7 @@
 
 > **Steer a relentless column of marching troops through 3D voxel fortresses using directional signs, gear crates, and destructible terrain—without controlling any soldier directly.**
 
-![Marching Orders screenshot](demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png)
+![Marching Orders screenshot](demo/series/01-battlefield-overview/screenshots/01-perspective-overview.webp)
 
 ## Play Online
 

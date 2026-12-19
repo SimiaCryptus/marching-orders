@@ -98,7 +98,7 @@
       "data": {
         "slug": "designer-tools",
         "narrative": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
-        "imageRelPath": "screenshots/01-designer-tools.png",
+        "imageRelPath": "screenshots/01-designer-tools.webp",
         "index": 1
       },
       "id": 3,
@@ -159,7 +159,7 @@
       "data": {
         "slug": "rules-and-budgets",
         "narrative": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
-        "imageRelPath": "screenshots/02-rules-and-budgets.png",
+        "imageRelPath": "screenshots/02-rules-and-budgets.webp",
         "index": 2
       },
       "id": 6,
@@ -284,7 +284,7 @@
       "data": {
         "slug": "generated-maze",
         "narrative": "Procedural Maze level generated live inside the 3D designer viewport.",
-        "imageRelPath": "screenshots/03-generated-maze.png",
+        "imageRelPath": "screenshots/03-generated-maze.webp",
         "index": 3
       },
       "id": 11,
@@ -376,7 +376,7 @@
       "data": {
         "slug": "generated-arena",
         "narrative": "Procedural Arena map generated for open opposing-column skirmishes.",
-        "imageRelPath": "screenshots/04-generated-arena.png",
+        "imageRelPath": "screenshots/04-generated-arena.webp",
         "index": 4
       },
       "id": 15,
@@ -437,7 +437,7 @@
       "data": {
         "slug": "share-tab",
         "narrative": "Share tab offering JSON download, clipboard copy, and self-contained play URLs.",
-        "imageRelPath": "screenshots/05-share-tab.png",
+        "imageRelPath": "screenshots/05-share-tab.webp",
         "index": 5
       },
       "id": 18,
@@ -484,7 +484,7 @@
       "data": {
         "slug": "playing-generated-arena",
         "narrative": "Generated Arena level launched directly into live play from the designer.",
-        "imageRelPath": "screenshots/06-playing-generated-arena.png",
+        "imageRelPath": "screenshots/06-playing-generated-arena.webp",
         "index": 6
       },
       "id": 20,

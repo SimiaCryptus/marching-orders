@@ -178,7 +178,7 @@
       "data": {
         "slug": "crates-popout",
         "narrative": "Equipment crate popout listing all tactical kits and remaining budgets.",
-        "imageRelPath": "screenshots/01-crates-popout.png",
+        "imageRelPath": "screenshots/01-crates-popout.webp",
         "index": 1
       },
       "id": 6,
@@ -257,7 +257,7 @@
       "data": {
         "slug": "pickaxe-placed",
         "narrative": "Pickaxe crate selected and dropped in the path of the advancing column.",
-        "imageRelPath": "screenshots/02-pickaxe-placed.png",
+        "imageRelPath": "screenshots/02-pickaxe-placed.webp",
         "index": 2
       },
       "id": 10,
@@ -369,7 +369,7 @@
       "data": {
         "slug": "arrow-sign-planted",
         "narrative": "Rotatable Arrow sign planted on the terrain to steer approaching troops.",
-        "imageRelPath": "screenshots/03-arrow-sign-planted.png",
+        "imageRelPath": "screenshots/03-arrow-sign-planted.webp",
         "index": 3
       },
       "id": 15,
@@ -463,7 +463,7 @@
       "data": {
         "slug": "column-in-motion",
         "narrative": "Troops advancing at 2× speed to pick up the crate and follow the planted sign.",
-        "imageRelPath": "screenshots/04-column-in-motion.png",
+        "imageRelPath": "screenshots/04-column-in-motion.webp",
         "index": 4
       },
       "id": 19,

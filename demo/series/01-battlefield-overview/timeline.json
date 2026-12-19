@@ -98,7 +98,7 @@
       "data": {
         "slug": "perspective-overview",
         "narrative": "Tutorial Outpost loaded in perspective 3D view with the marching column leaving the drop pod.",
-        "imageRelPath": "screenshots/01-perspective-overview.png",
+        "imageRelPath": "screenshots/01-perspective-overview.webp",
         "index": 1
       },
       "id": 3,
@@ -126,7 +126,7 @@
       "data": {
         "slug": "orbited-angle",
         "narrative": "Orbited camera angle highlighting the dirt wall, yard, and stone keep.",
-        "imageRelPath": "screenshots/02-orbited-angle.png",
+        "imageRelPath": "screenshots/02-orbited-angle.webp",
         "index": 2
       },
       "id": 5,
@@ -187,7 +187,7 @@
       "data": {
         "slug": "isometric-view",
         "narrative": "Isometric tactical view enabled for clean sightlines across the siege.",
-        "imageRelPath": "screenshots/03-isometric-view.png",
+        "imageRelPath": "screenshots/03-isometric-view.webp",
         "index": 3
       },
       "id": 8,
@@ -314,7 +314,7 @@
       "data": {
         "slug": "paused-tactical-plan",
         "narrative": "Simulation paused at 4× speed setting while planning placements.",
-        "imageRelPath": "screenshots/04-paused-tactical-plan.png",
+        "imageRelPath": "screenshots/04-paused-tactical-plan.webp",
         "index": 4
       },
       "id": 13,

@@ -29,37 +29,37 @@
         {
           "kind": "screenshot",
           "text": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
-          "imageRelPath": "screenshots/01-designer-tools.png",
+          "imageRelPath": "screenshots/01-designer-tools.webp",
           "alt": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls."
         },
         {
           "kind": "screenshot",
           "text": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
-          "imageRelPath": "screenshots/02-rules-and-budgets.png",
+          "imageRelPath": "screenshots/02-rules-and-budgets.webp",
           "alt": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts."
         },
         {
           "kind": "screenshot",
           "text": "Procedural Maze level generated live inside the 3D designer viewport.",
-          "imageRelPath": "screenshots/03-generated-maze.png",
+          "imageRelPath": "screenshots/03-generated-maze.webp",
           "alt": "Procedural Maze level generated live inside the 3D designer viewport."
         },
         {
           "kind": "screenshot",
           "text": "Procedural Arena map generated for open opposing-column skirmishes.",
-          "imageRelPath": "screenshots/04-generated-arena.png",
+          "imageRelPath": "screenshots/04-generated-arena.webp",
           "alt": "Procedural Arena map generated for open opposing-column skirmishes."
         },
         {
           "kind": "screenshot",
           "text": "Share tab offering JSON download, clipboard copy, and self-contained play URLs.",
-          "imageRelPath": "screenshots/05-share-tab.png",
+          "imageRelPath": "screenshots/05-share-tab.webp",
           "alt": "Share tab offering JSON download, clipboard copy, and self-contained play URLs."
         },
         {
           "kind": "screenshot",
           "text": "Generated Arena level launched directly into live play from the designer.",
-          "imageRelPath": "screenshots/06-playing-generated-arena.png",
+          "imageRelPath": "screenshots/06-playing-generated-arena.webp",
           "alt": "Generated Arena level launched directly into live play from the designer."
         }
       ],
