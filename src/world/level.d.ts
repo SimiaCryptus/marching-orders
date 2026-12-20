@@ -41,15 +41,7 @@ export type Team = 'player' | 'enemy';
  * Always verify unusual names against `VOXEL_BY_NAME`; an unknown name throws at build time.
  */
 export type VoxelName =
-  | 'air'
-  | 'bedrock'
-  | 'dirt'
-  | 'stone'
-  | 'plank'
-  | 'ladder'
-  | 'spikes'
-  | 'objective'
-  | 'mud';
+  'air' | 'bedrock' | 'dirt' | 'stone' | 'plank' | 'ladder' | 'spikes' | 'objective' | 'mud';
 
 /** Numeric voxel ids as stored in `World.data` (see `VOXEL` / `VOXEL_TYPES`). */
 export type VoxelId = number;
@@ -59,14 +51,7 @@ export type SignKind = 'blocker' | 'arrow' | 'fan' | 'forward';
 /** Accepted on input and rewritten by the loader: turnLeft|turnRight|turn -> arrow, fanOut|divert -> fan. */
 export type LegacySignKind = 'turnLeft' | 'turnRight' | 'turn' | 'fanOut' | 'divert';
 export type EquipmentKind =
-  | 'rifle'
-  | 'pickaxe'
-  | 'ladder'
-  | 'bridge'
-  | 'medic'
-  | 'grenade'
-  | 'armor'
-  | 'parachute';
+  'rifle' | 'pickaxe' | 'ladder' | 'bridge' | 'medic' | 'grenade' | 'armor' | 'parachute';
 export type RoleName = 'builder';
 
 // ---------------------------------------------------------------------------------------
