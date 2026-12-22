@@ -191,7 +191,7 @@ export class Renderer {
     this.gl = new THREE.WebGLRenderer({ antialias: true });
     this.gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.gl.shadowMap.enabled = true;
-    this.gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.gl.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(this.gl.domElement);
 
     this.reducedMotion =
