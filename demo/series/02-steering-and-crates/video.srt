@@ -1,20 +1,20 @@
 1
-00:00:08,058 --> 00:00:16,618
+00:00:10,662 --> 00:00:19,222
 In Marching Orders you never control a single soldier directly. Instead, you shape the battlefield with equipment crates and directional signs.
 
 2
-00:00:17,126 --> 00:00:27,926
+00:00:19,778 --> 00:00:30,578
 Open the crates popout to see every available kit: rifles, pickaxes, ladders, bridges, medics, grenades, armor, parachutes, and builders.
 
 3
-00:00:29,127 --> 00:00:36,967
+00:00:32,692 --> 00:00:40,532
 Select a Pickaxe crate and drop it ahead of the column. The first trooper to cross it grabs the tool and starts tunneling through the dirt wall.
 
 4
-00:00:38,141 --> 00:00:48,061
+00:00:42,718 --> 00:00:52,638
 Next, open the signs popout and choose an Arrow sign. Press Q to rotate its facing, then plant it on the ground to redirect every troop that steps on it.
 
 5
-00:00:49,274 --> 00:00:56,234
+00:00:58,620 --> 00:01:05,580
 Unpause at double speed and watch the column pick up gear, breach the barrier, and flow along your newly programmed route.
 

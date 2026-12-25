@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:04.621 --> 00:00:12.381
+00:00:05.113 --> 00:00:12.873
 Marching Orders ships with a twelve-level procedural campaign plus support for standalone JSON levels loaded directly from the URL.
 
 2
-00:00:12.891 --> 00:00:21.531
+00:00:13.424 --> 00:00:22.064
 Opening the Assault Menu automatically pauses the simulation, giving you quick access to restart, launch the campaign, or jump into the level designer.
 
 3
-00:00:22.755 --> 00:00:31.075
+00:00:24.218 --> 00:00:32.538
 Click Campaign to start level one. Every campaign map is deterministically built with a balanced toolkit budget matched to its obstacles.
 
 4
-00:00:34.579 --> 00:00:41.619
+00:00:42.308 --> 00:00:49.348
 Later stages like Campaign level four ramp up corridor length, enemy patrols, and fortified stone keeps.
 
 5
-00:00:42.773 --> 00:00:51.093
+00:00:51.400 --> 00:00:59.720
 You can also load hand-authored levels such as Trenches via the level query parameter, complete with mud, bridges, and custom rules.
 

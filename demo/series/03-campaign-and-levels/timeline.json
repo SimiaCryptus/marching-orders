@@ -3,8 +3,8 @@
   "slug": "03-campaign-and-levels",
   "title": "Episode 3 — Campaign Progression & Custom Levels",
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-17T13:59:09.838Z",
-  "clockOriginEpochMs": 1797515887422,
+  "generatedAt": "2026-12-25T02:52:25.887Z",
+  "clockOriginEpochMs": 1798167060002,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 56920,
-    "rawVideoDurationMs": 56400
+    "durationMs": 73800,
+    "rawVideoDurationMs": 73280
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2504,
-      "durationMs": 2503,
+      "startMs": 2,
+      "endMs": 2472,
+      "durationMs": 2470,
       "label": "Campaign & Custom Levels"
     },
     "gameplay": {
-      "startMs": 2504,
-      "endMs": 52493,
-      "durationMs": 49989,
+      "startMs": 2472,
+      "endMs": 69282,
+      "durationMs": 66810,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 52493,
-      "endMs": 56446,
-      "durationMs": 3953,
+      "startMs": 69282,
+      "endMs": 73350,
+      "durationMs": 4068,
       "label": "Explore Marching Orders · Voxel Siege"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Assault menu, 12-level campaign, and URL-loaded JSON levels",
         "status": "passed",
         "startMs": 0,
-        "endMs": 56447,
-        "durationMs": 56512
+        "endMs": 73353,
+        "durationMs": 73429
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Campaign & Custom Levels",
-      "startMs": 1,
-      "endMs": 2504,
+      "startMs": 2,
+      "endMs": 2472,
       "box": {
-        "x": 166.1,
-        "y": 308,
-        "width": 1107.8,
-        "height": 410.2,
-        "normX": 0.1154,
-        "normY": 0.308,
-        "normWidth": 0.7693,
-        "normHeight": 0.4102
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2503
+      "durationMs": 2470
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4621,
-      "endMs": 12381,
+      "startMs": 5113,
+      "endMs": 12873,
       "durationMs": 7760,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12891,
-      "endMs": 21531,
+      "startMs": 13424,
+      "endMs": 22064,
       "durationMs": 8640,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "click",
       "label": "Menu [M]",
-      "startMs": 15113,
-      "endMs": 16193,
+      "startMs": 16845,
+      "endMs": 18287,
       "point": {
         "x": 1338.2,
         "y": 39.5,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12891
+        "glideStartMs": 13424
       },
       "id": 4,
-      "durationMs": 1080
+      "durationMs": 1442
     },
     {
       "kind": "screenshot",
       "label": "assault-menu",
-      "startMs": 22145,
-      "endMs": 22754,
+      "startMs": 22750,
+      "endMs": 24217,
       "data": {
         "slug": "assault-menu",
         "narrative": "Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.",
@@ -149,13 +149,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 609
+      "durationMs": 1467
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22755,
-      "endMs": 31075,
+      "startMs": 24218,
+      "endMs": 32538,
       "durationMs": 8320,
       "data": {
         "cueIndex": 3,
@@ -168,8 +168,8 @@
     {
       "kind": "click",
       "label": "Campaign [C]",
-      "startMs": 25015,
-      "endMs": 26272,
+      "startMs": 27599,
+      "endMs": 29214,
       "point": {
         "x": 834,
         "y": 328.9,
@@ -193,16 +193,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22755
+        "glideStartMs": 24218
       },
       "id": 7,
-      "durationMs": 1257
+      "durationMs": 1615
     },
     {
       "kind": "screenshot",
       "label": "campaign-level-1",
-      "startMs": 33985,
-      "endMs": 34579,
+      "startMs": 40879,
+      "endMs": 42308,
       "data": {
         "slug": "campaign-level-1",
         "narrative": "Campaign Level 1 generated deterministically with a starter siege layout.",
@@ -210,13 +210,13 @@
         "index": 2
       },
       "id": 8,
-      "durationMs": 594
+      "durationMs": 1429
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34579,
-      "endMs": 41619,
+      "startMs": 42308,
+      "endMs": 49348,
       "durationMs": 7040,
       "data": {
         "cueIndex": 4,
@@ -229,8 +229,8 @@
     {
       "kind": "click",
       "label": "Isometric [I]",
-      "startMs": 38224,
-      "endMs": 39427,
+      "startMs": 48111,
+      "endMs": 49676,
       "point": {
         "x": 1120.1,
         "y": 39.5,
@@ -254,16 +254,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35968
+        "glideStartMs": 44588
       },
       "id": 10,
-      "durationMs": 1203
+      "durationMs": 1565
     },
     {
       "kind": "screenshot",
       "label": "campaign-level-4",
-      "startMs": 42249,
-      "endMs": 42773,
+      "startMs": 50019,
+      "endMs": 51399,
       "data": {
         "slug": "campaign-level-4",
         "narrative": "Campaign Level 4 in isometric view showing deeper fortifications and hazards.",
@@ -271,13 +271,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 524
+      "durationMs": 1380
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42773,
-      "endMs": 51093,
+      "startMs": 51400,
+      "endMs": 59720,
       "durationMs": 8320,
       "data": {
         "cueIndex": 5,
@@ -290,8 +290,8 @@
     {
       "kind": "screenshot",
       "label": "custom-trenches-level",
-      "startMs": 51835,
-      "endMs": 52394,
+      "startMs": 67236,
+      "endMs": 69068,
       "data": {
         "slug": "custom-trenches-level",
         "narrative": "Hand-authored Trenches JSON level loaded via ?level=levels/trenches.json.",
@@ -299,13 +299,13 @@
         "index": 4
       },
       "id": 13,
-      "durationMs": 559
+      "durationMs": 1832
     },
     {
       "kind": "splash_outro",
       "label": "Explore Marching Orders · Voxel Siege",
-      "startMs": 52493,
-      "endMs": 56446,
+      "startMs": 69282,
+      "endMs": 73350,
       "box": {
         "x": 168.4,
         "y": 230.6,
@@ -333,7 +333,7 @@
         }
       },
       "id": 14,
-      "durationMs": 3953
+      "durationMs": 4068
     }
   ]
 }

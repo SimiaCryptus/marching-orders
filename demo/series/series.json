@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Marching Orders",
-  "generatedAt": "2026-12-17T14:00:11.311Z",
+  "generatedAt": "2026-12-25T02:53:39.056Z",
   "episodes": [
     {
       "slug": "01-battlefield-overview",
       "title": "Episode 1 — Battlefield Overview & Camera",
-      "duration": "63.3s",
-      "durationSec": 63.28,
+      "duration": "87.2s",
+      "durationSec": 87.2,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-steering-and-crates",
       "title": "Episode 2 — Equipment Crates & Directional Signs",
-      "duration": "63.4s",
-      "durationSec": 63.36,
+      "duration": "77.2s",
+      "durationSec": 77.24,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-campaign-and-levels",
       "title": "Episode 3 — Campaign Progression & Custom Levels",
-      "duration": "56.9s",
-      "durationSec": 56.92,
+      "duration": "73.8s",
+      "durationSec": 73.8,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-level-designer",
       "title": "Episode 4 — Level Designer, Generators & Sharing",
-      "duration": "56.2s",
-      "durationSec": 56.16,
+      "duration": "66.4s",
+      "durationSec": 66.4,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
