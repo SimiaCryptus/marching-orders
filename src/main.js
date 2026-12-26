@@ -1091,3 +1091,102 @@ document.addEventListener('cognotik:xrrequest', (ev) => {
     console.warn('[marching-orders XR]', err)
   );
 });
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'marching-orders',
+  getConfig() {
+    const diffId = game.difficultyInfo?.id || game.difficultySync?.get() || DEFAULT_DIFFICULTY;
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (game.classicMode) params.set('classic', '1');
+    const sp = new URLSearchParams(window.location.search);
+    const seed = sp.get('seed');
+    if (seed) params.set('seed', seed);
+    const campaign = sp.get('campaign');
+    if (campaign) params.set('campaign', campaign);
+    const qs = params.toString();
+    const cfg = game.difficultyConfig || {};
+    return {
+      difficultyId: diffId,
+      levelOrMode: game.classicMode
+        ? `classic:${game.level?.title || 'L1'}`
+        : game.level?.title || 'tutorial',
+      seed: seed || undefined,
+      params: {
+        troopSpeedScale: cfg.troopSpeedScale,
+        spawnRateScale: cfg.spawnRateScale,
+        reinforcementScale: cfg.reinforcementScale,
+        requiredScale: cfg.requiredScale,
+        enemyHpScale: cfg.enemyHpScale,
+        extraSigns: cfg.extraSigns,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (game.welcomeOpen) return 'title';
+    const sim = game.sim;
+    if (!sim) return 'title';
+    if (sim.status === GAME_STATUS.WON) return 'won';
+    if (sim.status === GAME_STATUS.LOST) return 'lost';
+    if (game.paused) return 'paused';
+    return 'playing';
+  },
+  getMetrics() {
+    const sim = game.sim;
+    if (!sim) {
+      return { score: 0, elapsedMs: 0, lives: 0, moves: 0, progress: 0, mistakes: 0 };
+    }
+    const req = Math.max(1, sim.objective?.required ?? 1);
+    const saved = sim.saved ?? 0;
+    const lost = sim.lost ?? 0;
+    const activePlayer = sim.countTroops(TEAM.PLAYER);
+    const remaining = (sim.spawn?.pool ?? 0) + activePlayer;
+    const placed = (sim.signs?.length ?? 0) + (sim.crates?.length ?? 0);
+    const progress = Math.max(0, Math.min(1, saved / req));
+    const score = saved * 100 + Math.max(0, activePlayer) * 10 - lost * 25;
+    return {
+      score: Math.max(0, score),
+      elapsedMs: Math.round((sim.time ?? 0) * 1000),
+      lives: remaining,
+      moves: placed,
+      progress,
+      mistakes: lost,
+      custom: {
+        saved,
+        required: req,
+        lost,
+        pool: sim.spawn?.pool ?? 0,
+        activeTroops: activePlayer,
+        guardsAlive: sim.guards?.length ?? 0,
+      },
+    };
+  },
+  getVisibleState() {
+    const canvas = game.renderer?.gl?.domElement;
+    const rect = canvas ? canvas.getBoundingClientRect() : { x: 0, y: 0, width: 0, height: 0 };
+    const sim = game.sim;
+    const toolsAvailable = TOOLS.filter((t) => {
+      if (!sim) return false;
+      const bag = t.kind === 'crate' ? sim.budget.crates : sim.budget.signs;
+      return (bag[t.key] ?? 0) > 0;
+    }).map((t) => ({ id: t.id, kind: t.kind, key: t.key, hotkey: t.hotkey }));
+    return {
+      canvasRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      mode: game.mode,
+      classicMode: game.classicMode,
+      selectedTool: game.tool ? game.tool.id : null,
+      speed: SPEEDS[game.speedIndex] ?? 1,
+      toolsAvailable,
+      troopCount: sim ? sim.countTroops(TEAM.PLAYER) : 0,
+      guardCount: sim ? sim.guards.length : 0,
+      saved: sim ? sim.saved : 0,
+      required: sim?.objective?.required ?? 1,
+      lost: sim ? sim.lost : 0,
+      signsPlaced: sim ? sim.signs.length : 0,
+      cratesPlaced: sim ? sim.crates.length : 0,
+    };
+  },
+});

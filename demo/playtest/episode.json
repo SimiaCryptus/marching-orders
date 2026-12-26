@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Marching Orders — Difficulty Playtest & Calibration Report",
+  "projectName": "Marching Orders",
+  "generatedAt": "2026-12-26T19:37:37.137Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "marching-orders",
+    "gameTitle": "Marching Orders",
+    "archetype": "Real-Time Tactical Lemmings / Siege",
+    "scoringMode": "win-loss",
+    "generatedAt": "2026-12-26T19:37:36.935Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 55,
+        "p25Score": 52.5,
+        "p75Score": 57.5,
+        "meanScore": 55,
+        "medianElapsedMs": 12000,
+        "p90ElapsedMs": 12214,
+        "meanMoves": 4,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 0.68,
+          "spawnRateScale": 1.5,
+          "reinforcementScale": 1.45,
+          "requiredScale": 0.65,
+          "enemyHpScale": 0.55,
+          "extraSigns": 2
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 60,
+        "p25Score": 55,
+        "p75Score": 65,
+        "meanScore": 60,
+        "medianElapsedMs": 11533,
+        "p90ElapsedMs": 12973,
+        "meanMoves": 5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 0.77,
+          "spawnRateScale": 1.36,
+          "reinforcementScale": 1.32,
+          "requiredScale": 0.75,
+          "enemyHpScale": 0.68,
+          "extraSigns": 1
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 75,
+        "p25Score": 72.5,
+        "p75Score": 77.5,
+        "meanScore": 75,
+        "medianElapsedMs": 13600,
+        "p90ElapsedMs": 13920,
+        "meanMoves": 6,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 0.86,
+          "spawnRateScale": 1.21,
+          "reinforcementScale": 1.19,
+          "requiredScale": 0.85,
+          "enemyHpScale": 0.81,
+          "extraSigns": 1
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 85,
+        "p25Score": 82.5,
+        "p75Score": 87.5,
+        "meanScore": 85,
+        "medianElapsedMs": 12800,
+        "p90ElapsedMs": 13546,
+        "meanMoves": 4.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 1,
+          "spawnRateScale": 1,
+          "reinforcementScale": 1,
+          "requiredScale": 1,
+          "enemyHpScale": 1,
+          "extraSigns": 0
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 80,
+        "p25Score": 75,
+        "p75Score": 85,
+        "meanScore": 80,
+        "medianElapsedMs": 10867,
+        "p90ElapsedMs": 11560,
+        "meanMoves": 4.5,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 1.11,
+          "spawnRateScale": 0.91,
+          "reinforcementScale": 0.94,
+          "requiredScale": 1.05,
+          "enemyHpScale": 1.15,
+          "extraSigns": 0
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 80,
+        "p25Score": 80,
+        "p75Score": 80,
+        "meanScore": 80,
+        "medianElapsedMs": 9600,
+        "p90ElapsedMs": 9706,
+        "meanMoves": 4,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 1.21,
+          "spawnRateScale": 0.81,
+          "reinforcementScale": 0.88,
+          "requiredScale": 1.1,
+          "enemyHpScale": 1.3,
+          "extraSigns": 0
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "tutorial",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 95,
+        "p25Score": 92.5,
+        "p75Score": 97.5,
+        "meanScore": 95,
+        "medianElapsedMs": 10134,
+        "p90ElapsedMs": 10347,
+        "meanMoves": 3,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "troopSpeedScale": 1.32,
+          "spawnRateScale": 0.72,
+          "reinforcementScale": 0.82,
+          "requiredScale": 1.15,
+          "enemyHpScale": 1.45,
+          "extraSigns": 0
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Hard (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (tutorial) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "tutorial",
+        "metric": "2/2 timeouts",
+        "message": "Insane (tutorial) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair hotkey-and-click commander (average profile: 220ms latency).",
+      "Tested 2 seeded trials across 7 difficulty tiers at 4x sim speed."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Marching Orders difficulty calibration report. A fair Playwright commander selects crates and signs via hotkeys and clicks the 3D battlefield with human pacing."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live tactical column march at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live tactical column march at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "tutorial",
+            "seed": "cal-01",
+            "params": {
+              "troopSpeedScale": 0.68,
+              "spawnRateScale": 1.5,
+              "reinforcementScale": 1.45,
+              "requiredScale": 0.65,
+              "enemyHpScale": 0.55,
+              "extraSigns": 2
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live tactical column march at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live tactical column march at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "tutorial",
+            "seed": "cal-01",
+            "params": {
+              "troopSpeedScale": 1,
+              "spawnRateScale": 1,
+              "reinforcementScale": 1,
+              "requiredScale": 1,
+              "enemyHpScale": 1,
+              "extraSigns": 0
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live tactical column march at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live tactical column march at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "tutorial",
+            "seed": "cal-01",
+            "params": {
+              "troopSpeedScale": 1.32,
+              "spawnRateScale": 0.72,
+              "reinforcementScale": 0.82,
+              "requiredScale": 1.15,
+              "enemyHpScale": 1.45,
+              "extraSigns": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, slower columns, bonus steering signs, and generous reinforcements give new commanders room to experiment."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip battlefield state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip battlefield state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "tutorial",
+            "seed": "showcase-01",
+            "params": {
+              "troopSpeedScale": 0.68,
+              "spawnRateScale": 1.5,
+              "reinforcementScale": 1.45,
+              "requiredScale": 0.65,
+              "enemyHpScale": 0.55,
+              "extraSigns": 2
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, authored troop speeds, budgets, and guard stats provide the standard tactical puzzle baseline."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip battlefield state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip battlefield state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "tutorial",
+            "seed": "showcase-01",
+            "params": {
+              "troopSpeedScale": 1,
+              "spawnRateScale": 1,
+              "reinforcementScale": 1,
+              "requiredScale": 1,
+              "enemyHpScale": 1,
+              "extraSigns": 0
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, faster marches, tougher enemy guards, and tighter reinforcement margins demand crisp placement."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip battlefield state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip battlefield state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "tutorial",
+            "seed": "showcase-01",
+            "params": {
+              "troopSpeedScale": 1.32,
+              "spawnRateScale": 0.72,
+              "reinforcementScale": 0.82,
+              "requiredScale": 1.15,
+              "enemyHpScale": 1.45,
+              "extraSigns": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
